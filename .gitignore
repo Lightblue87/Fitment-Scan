@@ -1,0 +1,7 @@
+node_modules/
+dist/
+coverage/
+*.log
+.DS_Store
+# Keine echten Fahrzeug- oder Testbilder einchecken (CLAUDE.md, Abschnitt 14)
+tests/fixtures/private/
