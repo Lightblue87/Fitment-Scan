@@ -48,7 +48,7 @@ const STEPS: readonly StepDef[] = [
   {
     id: 'edge_b',
     title: 'Um 180° drehen',
-    text: 'Tippe auf „Kalibrieren“. Drehe das iPhone dann so, dass dieselbe Kante an derselben Stelle anliegt, die Oberkante nach unten zeigt und du auf die Rückseite schaust. Die Messung startet von selbst – achte auf die Töne.',
+    text: 'Tippe auf „Kalibrieren“. Drehe das iPhone dann um 180° über die Querachse: dieselbe Gehäusekante bleibt am Rahmen, die Oberkante zeigt nach unten, du schaust auf die Rückseite. Sobald es ruhig anliegt, zählt die App herunter und misst – achte auf Töne bzw. Blitz.',
     Illustration: EdgeBIllustration,
   },
   {

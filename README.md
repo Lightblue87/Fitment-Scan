@@ -46,6 +46,7 @@ Kamerazugriff funktioniert nur in einem sicheren Kontext (HTTPS oder localhost).
 - [Messvalidierung und Testplan](./docs/measurement-validation.md)
 - [Grenzen und Annahmen](./docs/limitations.md)
 - [Sturzmessung mit dem Neigungssensor](./docs/inclinometer.md)
+- [Briefing für Anleitungsgrafiken](./docs/illustration-briefing.md)
 - [Native iPhone-Option](./docs/native-ios.md)
 - [Offene Fragen](./docs/open-questions.md)
 - [Deployment (nur dokumentiert)](./docs/deployment.md)

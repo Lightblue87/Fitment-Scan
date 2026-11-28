@@ -2,7 +2,7 @@
  * Schematische, animierte Skizzen für die Mess- und Kalibrierschritte.
  * Bei „Bewegung reduzieren“ zeigen sie den Endzustand ohne Animation (siehe app.css).
  */
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 
 const W = 56;
 const H = 112;
@@ -45,17 +45,6 @@ function Frame({ children, caption }: { children: ReactNode; caption: string }) 
   );
 }
 
-function DoorFrame() {
-  return (
-    <g>
-      <rect x={150} y={10} width={18} height={180} className="ill-wall" />
-      <text x={174} y={30} className="ill-small">
-        Türrahmen
-      </text>
-    </g>
-  );
-}
-
 function Tape({ x, y }: { x: number; y: number }) {
   return <rect x={x} y={y} width={18} height={8} rx={1} className="ill-tape" />;
 }
@@ -88,42 +77,49 @@ export function DirectionTiltIllustration() {
   );
 }
 
+/** Vom Auftraggeber gelieferte Grafiken (public/calibration, Herkunft: assets/calibration/README.md) */
 export function EdgeAIllustration() {
   return (
-    <Frame caption="Rechte Längskante an den Türrahmen, Oberkante oben">
-      <DoorFrame />
-      <PhoneFront x={94} y={44} highlightRight />
-      <text x={8} y={100} className="ill-small">
-        rechte Kante
-      </text>
-      <text x={8} y={114} className="ill-small">
-        anlegen →
-      </text>
-    </Frame>
+    <img
+      src="/calibration/01-position-aufrecht.svg"
+      className="illustration-img"
+      alt="Position 1 von 2: iPhone aufrecht, Display nach vorn, rechte Gehäusekante am Türrahmen"
+    />
   );
 }
 
+function prefersReducedMotion(): boolean {
+  try {
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  } catch {
+    return false;
+  }
+}
+
 export function EdgeBIllustration() {
+  const [showRotation, setShowRotation] = useState(false);
+  const reduced = prefersReducedMotion();
   return (
-    <Frame caption="Um 180° drehen: gleiche Kante anliegend, Oberkante unten, Rückseite zu dir">
-      <DoorFrame />
-      <g className="ill-anim-flip">
-        <g className="ill-layer-front">
-          <PhoneFront x={94} y={44} highlightRight />
-        </g>
-        {/* Wird durch scaleY(-1) gespiegelt: Kamera erscheint danach rechts unten */}
-        <g className="ill-layer-back">
-          <PhoneBack x={94} y={44} cameraRight />
-          <line x1={94 + W} y1={54} x2={94 + W} y2={44 + H - 10} className="ill-edge" />
-        </g>
-      </g>
-      <text x={8} y={100} className="ill-small">
-        um 180°
-      </text>
-      <text x={8} y={114} className="ill-small">
-        drehen ↻
-      </text>
-    </Frame>
+    <>
+      {showRotation && !reduced ? (
+        <img
+          src="/calibration/02a-drehbewegung.gif"
+          className="illustration-img"
+          alt="Beispiel der Drehbewegung: 180° um die Querachse, gleiche Gehäusekante bleibt am Rahmen"
+        />
+      ) : (
+        <img
+          src="/calibration/02-position-kopfueber.svg"
+          className="illustration-img"
+          alt="Position 2 von 2: iPhone kopfüber, Rückseite nach vorn, gleiche Gehäusekante am Türrahmen"
+        />
+      )}
+      {!reduced && (
+        <button type="button" className="link-button illustration-toggle" onClick={() => setShowRotation((v) => !v)}>
+          {showRotation ? 'Zielposition zeigen' : 'Drehung zeigen'}
+        </button>
+      )}
+    </>
   );
 }
 
