@@ -10,7 +10,7 @@ keine Veröffentlichung ohne ausdrückliche Freigabe (CLAUDE.md, Abschnitte 2 un
 | Framework | Vite (statisch) |
 | Build-Befehl | `npm run build` |
 | Ausgabeverzeichnis | `dist` |
-| Node.js | 22 LTS (Projekt nutzt Node 22 lokal) |
+| Node.js | 22 (über `.node-version` im Repo festgelegt) |
 | Produktions-Branch | noch festzulegen (aktuell Entwicklungs-Branch) |
 
 Vor einem Deploy müssen `npm run typecheck`, `npm run lint`, `npm test` und `npm run build` grün sein.
