@@ -11,13 +11,13 @@ Stand: 2026-11-28. Diese Liste enthält Punkte aus CLAUDE.md und Punkte, die bei
 ## Marke, Domain, Store
 
 4. Markenprüfung ist nicht erfolgt. **Prüfcheckliste liegt vor** (`trademark-checklist.md`); die Prüfung selbst ist offen.
-5. Domain/Subdomain `fitmentscan.lichtblau.vip`: DNS-Zugriff und Freigabe ausstehend.
-6. iOS Bundle ID `vip.lichtblau.fitmentscan`: Verfügbarkeit im Apple-Developer-Konto prüfen.
+5. Domain `lichtblau.vip` gehört dem Auftraggeber. Offen: Wo liegt die DNS-Zone (Cloudflare oder anderer Anbieter)? Subdomain `fitmentscan.lichtblau.vip` erst nach Freigabe.
+6. Kein Apple-Developer-Konto, nur eine private Apple-ID. Bundle ID `vip.lichtblau.fitmentscan` kann erst mit Konto reserviert werden. Für private Gerätetests ist Signierung mit persönlichem Team in Xcode zu prüfen (Einschränkungen laut Apple-Doku verifizieren).
 
 ## Branding
 
-7. Logo fehlt. Der Auftraggeber liefert es. Bis dahin hat das Manifest **keine** Icons, daher ist die PWA noch nicht installierbar.
-8. Maskable- und native App-Icons werden erst nach Freigabe des Logos erzeugt.
+7. Erledigt: Logo, Splash und horizontales Logo geliefert (`assets/brand/`). PWA- und iOS-Icons erzeugt. Installation auf echten Geräten noch ungetestet.
+8. Offen: Farben der Assets (`#0c0e14`, `#41f289`) und CSS-Tokens (`#14181f`, `#4ade80`) angleichen? Native App-Icon (1024 px) erst bei nativer App.
 
 ## Hosting und Auslieferung
 
@@ -26,11 +26,11 @@ Stand: 2026-11-28. Diese Liste enthält Punkte aus CLAUDE.md und Punkte, die bei
 
 ## Messung und Technik
 
-11. Testfahrzeug: aktuelle ET, Breite, Reifen, Spurplatte und Sturz des Audi S4 B9 Avant müssen erhoben werden.
+11. Testfahrzeug: 20 × 9 ET28 Wheelforce, 245/30 R20 Bridgestone Potenza Sport, original DCC. Offen: Spurplatten, Ist-Sturz, gleiche Größe vorne/hinten.
 12. Verfügbar: Messschieber und Neigungsmesser/Wasserwaage. **Nicht** verfügbar: Messuhr und Achsvermessung. Folge: Die Sturz-Referenz ist nur grob, ein Gate-Nachweis für den Sturz braucht ein genaueres Referenzmittel.
 13. Entschieden: **markerlos** (Auto Scan) zuerst. Kein Precision Scan in dieser Phase. Die Option bleibt dokumentiert.
 14. Welche lokale Detektions- und Rekonstruktionspipeline ist auf iOS schnell und stabil genug?
-15. Welche Reifenmodelle und Konturdaten sind verfügbar und lizenzierbar?
+15. Reifen-Konturdaten: aktuell **keine** verfügbar. Es gilt das nominale Reifenmodell.
 16. Entschieden: Standardreserve **5 mm** (außen und innen) für „OEM / Daily“. Frei wählbar, keine Sicherheitsnorm.
 
 ## Native Option

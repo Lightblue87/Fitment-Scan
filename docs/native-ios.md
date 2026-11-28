@@ -51,5 +51,5 @@ Scanzeit, Wiederholbarkeit und Geräteabdeckung.
 
 - Verfügbar laut Auftraggeber: Mac und iPhone mit LiDAR. Damit ist der Vergleich PWA / native RGB / native RGB+LiDAR möglich. Gerätetyp und iOS-Version im Testprotokoll festhalten.
 - Ohne Mac oder Testgerät würde die native Validierung als **Blocker** gelten, nicht als bestanden.
-- Apple-Developer-Mitgliedschaft, Signierung und Bundle-ID (Vorschlag `vip.lichtblau.fitmentscan`) sind nicht eingerichtet und brauchen Freigabe.
+- Kein Apple-Developer-Konto vorhanden, nur eine private Apple-ID. Für den nativen Spike auf dem eigenen iPhone ist die Signierung mit persönlichem Team in Xcode zu prüfen. TestFlight und App Store brauchen eine kostenpflichtige Mitgliedschaft (Freigabe nötig). Bundle-ID-Vorschlag `vip.lichtblau.fitmentscan`.
 - Keine Registrierung, Gebühren oder Veröffentlichung ohne ausdrückliche Freigabe.

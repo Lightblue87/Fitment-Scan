@@ -15,14 +15,16 @@ unabhängige Referenz, keine App-Schätzung.
 
 | Feld | Wert | Quelle |
 |---|---|---|
-| Fahrzeug | Audi S4 B9 Avant (laut Auftrag) | Auftraggeber |
-| Position | vorne links / vorne rechts / hinten links / hinten rechts | – |
-| Felge | 20″ Wheelforce (Breite, ET, Lochkreis, Mittenbohrung) | _zu erfassen_ |
-| Reifen | Dimension, Hersteller, Modell | _zu erfassen_ |
-| Spurplatte / Distanzscheibe | _zu erfassen_ | _zu erfassen_ |
-| Ist-Sturz (Achsvermessung, Datum) | _zu erfassen_ | _zu erfassen_ |
-| Luftdruck, Beladung, Fahrzeughöhe | _zu erfassen_ | _zu erfassen_ |
-| Zustand Radhaus, Schmutz, Lackzustand | _zu erfassen_ | _zu erfassen_ |
+| Fahrzeug | Audi S4 B9 Avant | Auftraggeber |
+| Fahrwerk | Original DCC (adaptive Dämpfer, keine Tieferlegung angegeben) | Auftraggeber |
+| Felge | Wheelforce 20 × 9 ET28 (nominelle Maulweite 228,6 mm) | Auftraggeber (`user_input`) |
+| Reifen | 245/30 R20 Bridgestone Potenza Sport | Auftraggeber (`user_input`) |
+| Reifen nominal (abgeleitet) | Flanke 73,5 mm, Durchmesser 655 mm | `nominal`, keine Messung |
+| Gleiche Größe an beiden Achsen? | _zu bestätigen_ | – |
+| Spurplatte / Distanzscheibe | _zu erfassen_ | – |
+| Ist-Sturz | _zu erfassen_ (nur grob per Neigungsmesser möglich) | – |
+| Luftdruck, Beladung, Fahrzeughöhe | _zu erfassen_ | – |
+| Zustand Radhaus, Schmutz, Lackzustand | _zu erfassen_ | – |
 
 ## 3. Referenzmessmittel
 

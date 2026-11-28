@@ -18,7 +18,7 @@ Vor einem Deploy müssen `npm run typecheck`, `npm run lint`, `npm test` und `np
 ## Subdomain
 
 - Vorschlag: `fitmentscan.lichtblau.vip`
-- Status: DNS-Zugriff nicht bestätigt, **nicht eingerichtet**.
+- Domain `lichtblau.vip` gehört dem Auftraggeber. DNS-Anbieter noch offen. **Nicht eingerichtet.**
 - Vor der Einrichtung: Freigabe des Auftraggebers, Markenprüfung (siehe `trademark-checklist.md`).
 
 ## HTTPS und Kamera
