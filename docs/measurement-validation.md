@@ -20,9 +20,10 @@ unabhängige Referenz, keine App-Schätzung.
 | Felge | Wheelforce 20 × 9 ET28 (nominelle Maulweite 228,6 mm) | Auftraggeber (`user_input`) |
 | Reifen | 245/30 R20 Bridgestone Potenza Sport | Auftraggeber (`user_input`) |
 | Reifen nominal (abgeleitet) | Flanke 73,5 mm, Durchmesser 655 mm | `nominal`, keine Messung |
-| Gleiche Größe an beiden Achsen? | _zu bestätigen_ | – |
-| Spurplatte / Distanzscheibe | _zu erfassen_ | – |
-| Ist-Sturz | _zu erfassen_ (nur grob per Neigungsmesser möglich) | – |
+| Gleiche Größe an beiden Achsen | Ja, vorne und hinten 20 × 9 ET28, 245/30 R20 | Auftraggeber |
+| Spurplatte / Distanzscheibe | Keine (0 mm) | Auftraggeber |
+| Ist-Sturz | Unbekannt. Keine Achsvermessung vorhanden; nur grob per Neigungsmesser möglich | – |
+| Werks-Sollwert Sturz | Nicht belegt. Nur widersprüchliche Forenangaben gefunden; offizielle Quelle: Audi-Reparaturleitfaden (erWin) oder Achsvermessungsprotokoll einer Werkstatt. Abhängig von der Fahrwerks-PR-Nummer (Fahrzeugdatenträger). Ein Sollwert mit Toleranz ist keine Messung des Ist-Zustands. | – |
 | Luftdruck, Beladung, Fahrzeughöhe | _zu erfassen_ | – |
 | Zustand Radhaus, Schmutz, Lackzustand | _zu erfassen_ | – |
 

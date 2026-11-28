@@ -18,7 +18,7 @@ Vor einem Deploy müssen `npm run typecheck`, `npm run lint`, `npm test` und `np
 ## Subdomain
 
 - Vorschlag: `fitmentscan.lichtblau.vip`
-- Domain `lichtblau.vip` gehört dem Auftraggeber. DNS-Anbieter noch offen. **Nicht eingerichtet.**
+- Domain `lichtblau.vip` gehört dem Auftraggeber. DNS liegt bei Cloudflare. **Nicht eingerichtet.**
 - Vor der Einrichtung: Freigabe des Auftraggebers, Markenprüfung (siehe `trademark-checklist.md`).
 
 ## HTTPS und Kamera

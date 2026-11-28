@@ -8,8 +8,8 @@ Vom Auftraggeber am 2026-11-28 geliefert.
 | `fitmentscan-splash.webp` | Splash-/Startbild, dunkler Hintergrund |
 | `fitmentscan-logo-horizontal.webp` | Horizontales Logo mit Slogan, heller Hintergrund |
 
-Farben laut Assets: Hintergrund ca. `#0c0e14`, Grün ca. `#41f289`. Die CSS-Tokens nutzen noch
-`#14181f` / `#4ade80` aus der CLAUDE.md. Angleichen erst nach Abstimmung.
+Farben (vom Auftraggeber bestätigt, in CSS und Manifest übernommen): Hintergrund `#0c0e14`, Grün `#41f289`.
+Im hellen Modus bleibt das Grün dunkler (`#15803d`), weil `#41f289` auf Weiß zu wenig Kontrast hat.
 
 Für App-Store-Icons (1024 × 1024, ohne Transparenz) ist die Quellauflösung (1254 px) ausreichend,
 aber eine verlustfreie Vektor- oder PNG-Quelle wäre besser.
