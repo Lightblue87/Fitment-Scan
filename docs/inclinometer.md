@@ -21,6 +21,13 @@ Code: `src/domain/inclinometer/` (Rechnung, getestet), `src/features/inclinomete
 - Ist die Streuung einer Ablesung größer als 0,15° (Startwert, nicht validiert), wird sie verworfen.
 - Töne: tiefer Ton = Lage erkannt, kurze Töne = Countdown, Doppelton = fertig, langer tiefer Ton = Fehler.
   Auf dem iPhone kann der Stummschalter die Töne unterdrücken.
+- **Blitz als Signal (optional):** Schalter im Sensor-Abschnitt und im Kalibrier-Dialog. Muster:
+  zwei kurze Blitze = Lage erkannt, ein Blitz pro Countdown-Sekunde, zwei lange Blitze = fertig,
+  fünf schnelle Blitze = Fehler. Technik: Rückkamera per `getUserMedia`, `torch` per
+  `applyConstraints`; es werden keine Bilder verarbeitet. Unterstützung ist geräteabhängig
+  (Chrome Android; iOS Safari laut WebKit-Bugtracker ab iOS 17, mit offenen Fehlern beim Auslesen
+  des Zustands). Nur ein erfolgreicher Schaltversuch zählt; sonst meldet die App „nicht unterstützt“.
+  Die Kamera wird beim Verlassen der Seite bzw. des Bereichs gestoppt. **Auf echtem iPhone ungetestet.**
 
 ## 1. Gerätekalibrierung (einmal pro Gerät)
 

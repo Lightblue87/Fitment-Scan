@@ -13,6 +13,7 @@ import {
   FlatAIllustration,
   FlatBIllustration,
 } from './illustrations';
+import { TorchToggle } from './TorchToggle';
 import type { DeviceMotion } from './useDeviceMotion';
 import { describeGuidedFailure, useGuidedCapture, type GuidedStep } from './useGuidedCapture';
 
@@ -288,6 +289,7 @@ export function CalibrationWizard({ motion, onSave, onClose }: Props) {
                   {message}
                 </p>
               )}
+              <TorchToggle />
             </>
           )}
         </div>

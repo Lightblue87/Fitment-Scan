@@ -226,3 +226,6 @@ button.icon-button:disabled { visibility: hidden; }
   .ill-anim-flip .ill-layer-front { opacity: 0; }
   .ill-anim-spin { transform: rotate(180deg); }
 }
+.torch-toggle { margin: 8px 0; }
+.torch-toggle label { display: flex; gap: 8px; align-items: flex-start; }
+.torch-toggle input { min-height: 0; width: 22px; height: 22px; flex: none; }

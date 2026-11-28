@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   DEFAULT_MAX_OFFSET_DEVIATION_DEG,
   camberFromInclinometer,
@@ -16,6 +16,8 @@ import {
 } from '../../storage/inclinometerStore';
 import { CalibrationWizard } from './CalibrationWizard';
 import { ReversalStep } from './ReversalStep';
+import { TorchToggle } from './TorchToggle';
+import { torchSignal } from './torch';
 import { useDeviceMotion, type DeviceMotion } from './useDeviceMotion';
 
 const fmt = (v: number | null | undefined, digits = 2) => (v === null || v === undefined ? '–' : v.toFixed(digits));
@@ -40,6 +42,7 @@ function SensorSection({ motion, calibration }: { motion: DeviceMotion; calibrat
           Sensor aktivieren
         </button>
       )}
+      <TorchToggle />
       {motion.state === 'active' && (
         <ul className="caps">
           <li>
@@ -371,6 +374,7 @@ function ResultsSection({ records, onClear }: { records: CamberRecord[]; onClear
  */
 export function InclinometerScreen() {
   const motion = useDeviceMotion();
+  useEffect(() => () => torchSignal.stop(), []);
   const [calibration, setCalibration] = useState(() => inclinometerStore.loadCalibration());
   const [environment, setEnvironment] = useState(() => inclinometerStore.loadEnvironment());
   const [records, setRecords] = useState(() => inclinometerStore.loadCamberRecords());

@@ -3,7 +3,10 @@
  * Bildschirm verfolgt werden kann (z. B. Bildschirm nach unten).
  * Web Audio muss durch eine Nutzeraktion freigeschaltet werden (`unlock`).
  * Auf dem iPhone kann der Stummschalter die Töne unterdrücken; vibrate() gibt es dort nicht.
+ * Optional zusätzlich Blitz-Signale (siehe torch.ts).
  */
+import { torchSignal } from './torch';
+
 let ctx: AudioContext | null = null;
 
 function audioContextClass(): typeof AudioContext | undefined {
@@ -48,13 +51,16 @@ export const feedback = {
     } catch {
       ctx = null;
     }
+    torchSignal.ensureStarted();
   },
   placed(): void {
     tone(660, 90);
+    torchSignal.pattern([[80, 120], [80, 0]]);
   },
   tick(): void {
     tone(880, 90);
     vibrate(30);
+    torchSignal.pattern([[150, 0]]);
   },
   measuring(): void {
     tone(1320, 70);
@@ -63,9 +69,11 @@ export const feedback = {
     tone(1320, 120);
     tone(1760, 180, 0.15);
     vibrate([60, 60, 60]);
+    torchSignal.pattern([[400, 200], [400, 0]]);
   },
   error(): void {
     tone(300, 350);
     vibrate(300);
+    torchSignal.pattern([[60, 80], [60, 80], [60, 80], [60, 80], [60, 0]]);
   },
 };
