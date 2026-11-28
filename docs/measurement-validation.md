@@ -29,9 +29,12 @@ unabhängige Referenz, keine App-Schätzung.
 | Messmittel | Messgröße | Auflösung | Kalibrierstatus | Unsicherheit |
 |---|---|---|---|---|
 | Messschieber | Außenabstand, Felgenbreite | _zu erfassen_ | _zu erfassen_ | _zu erfassen_ |
-| Messuhr / Messlehre | Abstand, Versatz | _zu erfassen_ | _zu erfassen_ | _zu erfassen_ |
-| Achsvermessung / Neigungsmesser | Sturz | _zu erfassen_ | _zu erfassen_ | _zu erfassen_ |
-| Gedruckter Referenzmarker (Precision Scan) | Maßstab | _zu erfassen_ | Druckmaß geprüft: _ja/nein_ | _zu erfassen_ |
+| Neigungsmesser / Wasserwaage | Sturz (grob) | _zu erfassen_ | _zu erfassen_ | Grob; Genauigkeit gegen Zielwert 0,2° nicht ausreichend belegt |
+| Messuhr / Messlehre | Abstand, Versatz | nicht verfügbar | – | – |
+| Achsvermessung (Werkstatt) | Ist-Sturz als Referenz | nicht verfügbar | – | – |
+| Gedruckter Referenzmarker (Precision Scan) | Maßstab | nicht vorgesehen (markerlos bevorzugt) | – | – |
+
+**Folge:** Ohne Achsvermessung oder Messuhr fehlt eine belastbare unabhängige Sturz-Referenz. Die Sturz-Messung kann in dieser Phase nur als grobe Plausibilitätsprüfung dienen. Ein Gate-Nachweis für den Sturz braucht ein genaueres Referenzmittel.
 
 Referenzwerte dürfen nicht zugleich zur Kalibrierung und zur unabhängigen Fehlerprüfung derselben Messgröße dienen.
 
@@ -45,10 +48,9 @@ Referenzwerte dürfen nicht zugleich zur Kalibrierung und zur unabhängigen Fehl
 | T4 | Repetitive Speichen | Auto | ≥ 3 | _offen_ |
 | T5 | Dunkles Radhaus, schwarzer Reifen | Auto | ≥ 3 | _offen_ |
 | T6 | Schwaches Licht / Gegenlicht | Auto | ≥ 3 | _offen_ |
-| T7 | Gleiche Szene | Precision (Marker) | ≥ 3 | _offen_ |
-| T8 | Installierte iOS-PWA (nicht Browser-Tab) | Auto | ≥ 3 | _offen_ |
-| T9 | Android Chrome | Auto | ≥ 3 | _offen_ |
-| T10 | Unvollständiges Radhaus (Sichtbarkeitstest) | Auto | ≥ 3 | _offen_ |
+| T7 | Installierte iOS-PWA (nicht Browser-Tab) | Auto | ≥ 3 | _offen_ |
+| T8 | Android Chrome | Auto | ≥ 3 | _offen_ |
+| T9 | Unvollständiges Radhaus (Sichtbarkeitstest) | Auto | ≥ 3 | _offen_ |
 
 ## 5. Messablauf
 
@@ -61,20 +63,20 @@ Referenzwerte dürfen nicht zugleich zur Kalibrierung und zur unabhängigen Fehl
 
 ## 6. Auswertung
 
-Metriken pro Messgröße (Außenabstand, Sturz) und pro Modus getrennt:
+Metriken pro Messgröße (Außenabstand, Sturz). Der Modus ist markerlos (Auto Scan):
 
-| Metrik | Ergebnis Auto | Ergebnis Precision |
-|---|---|---|
-| MAE | _offen_ | _offen_ |
-| Bias | _offen_ | _offen_ |
-| Median absoluter Fehler | _offen_ | _offen_ |
-| 95. Perzentil absoluter Fehler | _offen_ | _offen_ |
-| Maximale Abweichung | _offen_ | _offen_ |
-| Wiederholstreuung | _offen_ | _offen_ |
-| Erfolgreiche / abgelehnte Scans | _offen_ | _offen_ |
-| Scanzeit | _offen_ | _offen_ |
-| Nachverarbeitungszeit | _offen_ | _offen_ |
-| Speicherbedarf | _offen_ | _offen_ |
+| Metrik | Ergebnis Auto (markerlos) |
+|---|---|
+| MAE | _offen_ |
+| Bias | _offen_ |
+| Median absoluter Fehler | _offen_ |
+| 95. Perzentil absoluter Fehler | _offen_ |
+| Maximale Abweichung | _offen_ |
+| Wiederholstreuung | _offen_ |
+| Erfolgreiche / abgelehnte Scans | _offen_ |
+| Scanzeit | _offen_ |
+| Nachverarbeitungszeit | _offen_ |
+| Speicherbedarf | _offen_ |
 
 **Kritische Fehlerfälle** (jeder Einzelfall ist ein Befund):
 
@@ -91,7 +93,7 @@ Bestanden nur, wenn gleichzeitig gilt:
 - Ergebnisse gegen unabhängige Referenz geprüft und dokumentiert.
 - Abweichungen mit Unsicherheit ausgewiesen.
 
-Ist das Gate nicht erreicht, wird dokumentiert und zwischen optimiertem Verfahren, Precision Scan
+Ist das Gate nicht erreicht, wird dokumentiert und zwischen optimiertem markerlosem Verfahren
 und einem nativen iOS-Spike (siehe `native-ios.md`) entschieden. Die Entscheidung braucht eine Freigabe.
 
 **Aktueller Status:** nicht durchgeführt.

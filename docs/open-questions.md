@@ -22,13 +22,13 @@ Stand: 2026-11-28. Diese Liste enthält Punkte aus CLAUDE.md und Punkte, die bei
 ## Hosting und Auslieferung
 
 9. Cloudflare-Pages-Konto und Verbindung zum Repository sind nicht eingerichtet.
-10. Service Worker und Offline-Modus sind noch nicht implementiert (Werkzeug z. B. vite-plugin-pwa, noch nicht entschieden und nicht geprüft).
+10. Service Worker und Offline-Modus: **Später** (Auftraggeber). Werkzeug noch nicht entschieden.
 
 ## Messung und Technik
 
 11. Testfahrzeug: aktuelle ET, Breite, Reifen, Spurplatte und Sturz des Audi S4 B9 Avant müssen erhoben werden.
-12. Welche Referenzmessmittel stehen zur Verfügung (Messschieber, Messuhr, Achsvermessung)?
-13. Precision Scan: welcher Markertyp (ArUco oder AprilTag) und wie wird das Druckmaß geprüft?
+12. Verfügbar: Messschieber und Neigungsmesser/Wasserwaage. **Nicht** verfügbar: Messuhr und Achsvermessung. Folge: Die Sturz-Referenz ist nur grob, ein Gate-Nachweis für den Sturz braucht ein genaueres Referenzmittel.
+13. Entschieden: **markerlos** (Auto Scan) zuerst. Kein Precision Scan in dieser Phase. Die Option bleibt dokumentiert.
 14. Welche lokale Detektions- und Rekonstruktionspipeline ist auf iOS schnell und stabil genug?
 15. Welche Reifenmodelle und Konturdaten sind verfügbar und lizenzierbar?
 16. Standardreserve 5 mm: nur UI-Beispiel, oder Default für die Profile „OEM / Daily“?
@@ -41,5 +41,5 @@ Stand: 2026-11-28. Diese Liste enthält Punkte aus CLAUDE.md und Punkte, die bei
 
 ## Produkt
 
-20. Sprache: Deutsch zuerst. Ab wann soll Englisch (i18n) vorbereitet werden?
+20. Englisch (i18n): **Später**. Bis dahin Texte in Deutsch.
 21. Bei P0-Fehlschlag: Entscheidung zwischen PWA-Optimierung, Precision Scan und nativem Spike ist eine Freigabe-Entscheidung des Auftraggebers.
