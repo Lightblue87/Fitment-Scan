@@ -179,6 +179,12 @@ export interface DeviceCalibration {
   flatDownOffsetDeg: number | null;
   /** Größte beobachtete Sample-Streuung während der Kalibrierung */
   maxSampleStdDeg: number;
+  /**
+   * Vorzeichen der y-Achse bei aufrecht gehaltenem Gerät (1 = W3C-Konvention).
+   * Damit lassen sich „Bildschirm unten“ und „Oberkante unten“ sicher erkennen.
+   * Fehlt bei älteren Kalibrierungen.
+   */
+  gravitySign?: 1 | -1;
 }
 
 /** Welche lange Gerätekante (vom Bildschirm aus gesehen) am Lineal anliegt. */

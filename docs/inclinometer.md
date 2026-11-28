@@ -12,18 +12,30 @@ Code: `src/domain/inclinometer/` (Rechnung, getestet), `src/features/inclinomete
 - **Umschlagmessung** bei jeder Ablesung: Lage A, dann 180° gedreht an derselben Stelle (Lage B).
   Winkel = (A − B) / 2. Ein konstanter Sensor- oder Gehäuseversatz fällt dabei heraus.
 - Ohne Hülle messen. Tasten an der Längskante dürfen das Lineal nicht berühren.
-- Jede Ablesung mittelt ca. 1,5 s Sensordaten nach 1,5 s Beruhigungszeit. Ist die Streuung größer
-  als 0,15° (Startwert, nicht validiert), wird die Ablesung verworfen.
+- **Ablauf jeder Ablesung:** Antippen → die App wartet, bis das Gerät in der verlangten Lage liegt
+  und ruhig ist → Countdown 3 – 2 – 1 mit Ton → Messung (ca. 1,5 s) → Doppelton. Bewegt sich das Gerät
+  während des Countdowns, wartet die App erneut. Bei Umschlaglage B muss das Gerät erst bewegt werden
+  (Gyroskop bzw. Lageänderung), damit nicht versehentlich Lage A noch einmal gemessen wird.
+- Die Kalibrierung speichert das Vorzeichen der Schwerkraft (`gravitySign`). Damit erkennt die App
+  „Bildschirm unten“ und „Oberkante unten“ sicher.
+- Ist die Streuung einer Ablesung größer als 0,15° (Startwert, nicht validiert), wird sie verworfen.
+- Töne: tiefer Ton = Lage erkannt, kurze Töne = Countdown, Doppelton = fertig, langer tiefer Ton = Fehler.
+  Auf dem iPhone kann der Stummschalter die Töne unterdrücken.
 
 ## 1. Gerätekalibrierung (einmal pro Gerät)
 
+Geführter Dialog mit animierten Skizzen, sechs Schritte, Knopf „Kalibrieren“ immer an derselben Stelle.
 Gilt pro Browser bzw. installierter App: Safari-Tab und installierte PWA speichern getrennt.
 
-1. **Richtungstest:** Gerät hochkant, Bildschirm zu dir. Ausgangslage aufnehmen, dann Oberkante
-   deutlich nach rechts kippen und erneut aufnehmen. Erkennt eine abweichende Achsenrichtung.
-2. **Seitenkante:** rechte Längskante an eine feste, gerade Kante (Türrahmen, Schrank), Oberkante oben;
-   dann 180° drehen, dieselbe Kante anliegend, Oberkante unten. Ergibt den Versatz der Seitenkante.
-3. **Bildschirm nach unten:** auf eine feste Fläche legen, dann auf derselben Stelle 180° drehen.
+1. **Gerade halten:** hochkant, Bildschirm zu dir. Bestimmt die Schwerkraft-Richtung des Geräts.
+2. **Nach rechts kippen:** ca. 15°. Erkennt eine abweichende Achsenrichtung.
+3. **Seitenkante anlegen:** rechte Längskante an eine feste, senkrechte Kante (Türrahmen), Oberkante oben.
+4. **Um 180° drehen:** dieselbe Kante bleibt anliegend, Oberkante unten, Rückseite zum Nutzer.
+5. **Bildschirm nach unten ablegen:** auf eine markierte Stelle eines Tisches.
+6. **Drehen und wieder ablegen:** 180° gedreht auf dieselbe Stelle.
+
+Ergebnis: Versatz Seitenkante, Versatz Bildschirm unten, Richtung, größte Streuung. Zur Kontrolle zeigt
+der Dialog auch die Neigung von Türrahmen und Tisch; diese gehören nicht zum Gerät.
 
 Der gespeicherte Versatz dient zur Live-Anzeige und als Plausibilitätsprüfung: Weicht der Versatz
 einer Radmessung um mehr als 0,3° (Startwert) davon ab, lag das Gerät vermutlich ungleich an.
@@ -68,6 +80,7 @@ Negativer Sturz = Radoberseite nach innen (CLAUDE.md, 7.1).
 
 - Rechnung mit synthetischen Schwerkraftvektoren, beiden Vorzeichenkonventionen und simuliertem
   Sensorversatz (`tests/unit/inclinometer.test.ts`).
-- Kompletter Ablauf im Browser mit simulierten Sensordaten (0,6° Versatz, Boden 0,4°, Rad 1,5°
-  nach innen): Ergebnis −1,90° wie erwartet.
+- Platzierungserkennung (`tests/unit/placement.test.ts`).
+- Kompletter Ablauf im Browser mit simulierten Sensordaten inklusive Kalibrier-Dialog (0,6° Versatz,
+  Boden 0,4°, Rad 1,5° nach innen): Versatz 0,60° erkannt, Ergebnis −1,90° wie erwartet.
 - **Nicht geprüft:** echtes iPhone oder Android-Gerät, echte Sensorstreuung, iOS-Freigabedialog.

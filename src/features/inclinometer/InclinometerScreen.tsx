@@ -3,11 +3,9 @@ import {
   DEFAULT_MAX_OFFSET_DEVIATION_DEG,
   camberFromInclinometer,
   inwardTiltFromEdgeAngle,
-  pitchSignFromDirectionTest,
   readAngle,
   type ContactEdge,
   type DeviceCalibration,
-  type SampleSummary,
 } from '../../domain/inclinometer/inclinometer';
 import { WHEEL_POSITIONS, WHEEL_POSITION_LABELS, type WheelPosition } from '../../domain/measurement/types';
 import {
@@ -16,7 +14,8 @@ import {
   type CamberRecord,
   type EnvironmentCalibration,
 } from '../../storage/inclinometerStore';
-import { ReversalStep, describeCaptureFailure, type ReversalCapture } from './ReversalStep';
+import { CalibrationWizard } from './CalibrationWizard';
+import { ReversalStep } from './ReversalStep';
 import { useDeviceMotion, type DeviceMotion } from './useDeviceMotion';
 
 const fmt = (v: number | null | undefined, digits = 2) => (v === null || v === undefined ? '–' : v.toFixed(digits));
@@ -76,121 +75,39 @@ function CalibrationSection({
   onSave: (c: DeviceCalibration) => void;
   onClear: () => void;
 }) {
-  const [editing, setEditing] = useState(calibration === null);
-  const [baseline, setBaseline] = useState<number | null>(null);
-  const [pitchSign, setPitchSign] = useState<1 | -1 | null>(null);
-  const [edgeCapture, setEdgeCapture] = useState<ReversalCapture | null>(null);
-  const [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState('');
-
-  const captureDirection = async (step: 'baseline' | 'tilted') => {
-    setBusy(true);
-    setMessage('');
-    const r = await motion.capture('edge', { settleMs: 1000, durationMs: 800, maxStdDeg: 1 });
-    setBusy(false);
-    if (!r.ok) {
-      setMessage(describeCaptureFailure(r));
-      return;
-    }
-    if (step === 'baseline') {
-      setBaseline(r.summary.meanDeg);
-      return;
-    }
-    const sign = baseline === null ? null : pitchSignFromDirectionTest(baseline, r.summary.meanDeg);
-    if (sign === null) {
-      setMessage('Kippung zu gering erkannt. Oberkante deutlicher (ca. 10–20°) nach rechts kippen.');
-      return;
-    }
-    setPitchSign(sign);
-  };
-
-  const finish = (flatCapture: ReversalCapture) => {
-    if (pitchSign === null || edgeCapture === null) return;
-    const stds: SampleSummary[] = [edgeCapture.first, edgeCapture.second, flatCapture.first, flatCapture.second];
-    onSave({
-      schemaVersion: 1,
-      id: newId(),
-      createdAt: new Date().toISOString(),
-      label: navigator.userAgent,
-      pitchSign,
-      edgeOffsetDeg: edgeCapture.result.offsetDeg,
-      flatDownOffsetDeg: flatCapture.result.offsetDeg,
-      maxSampleStdDeg: Math.max(...stds.map((s) => s.stdDeg)),
-    });
-    setEditing(false);
-    setBaseline(null);
-    setPitchSign(null);
-    setEdgeCapture(null);
-  };
-
+  const [open, setOpen] = useState(false);
   return (
     <section>
       <h2>2. Gerät kalibrieren</h2>
-      {calibration && !editing ? (
-        <>
-          <p>
-            Kalibriert am {new Date(calibration.createdAt).toLocaleString('de-DE')}. Versatz Seitenkante{' '}
-            {fmt(calibration.edgeOffsetDeg)}°, Bildschirm unten {fmt(calibration.flatDownOffsetDeg)}°, Richtung{' '}
-            {calibration.pitchSign === 1 ? 'Standard' : 'umgekehrt'}.
-          </p>
-          <button type="button" className="secondary" onClick={() => setEditing(true)}>
-            Neu kalibrieren
-          </button>{' '}
-          <button type="button" className="secondary" onClick={onClear}>
-            Kalibrierung löschen
-          </button>
-        </>
+      {calibration ? (
+        <p>
+          Kalibriert am {new Date(calibration.createdAt).toLocaleString('de-DE')}. Versatz Seitenkante{' '}
+          {fmt(calibration.edgeOffsetDeg)}°, Bildschirm unten {fmt(calibration.flatDownOffsetDeg)}°.
+          {calibration.gravitySign === undefined && ' Bitte neu kalibrieren, um die Lageprüfung zu aktivieren.'}
+        </p>
       ) : (
-        <>
-          <p className="hint">
-            Einmal pro Gerät und Browser bzw. installierter App. Ohne Hülle messen. Die Rückseite nie als Anlage
-            verwenden (Kamerabuckel).
-          </p>
-          <h3>a) Richtungstest</h3>
-          <p>
-            Gerät hochkant, Bildschirm zu dir, senkrecht halten.{' '}
-            {baseline === null ? '' : `Ausgangslage ${fmt(baseline)}°. Jetzt die Oberkante deutlich nach rechts kippen.`}
-          </p>
-          <button
-            type="button"
-            disabled={busy || motion.state !== 'active'}
-            onClick={() => void captureDirection(baseline === null ? 'baseline' : 'tilted')}
-          >
-            {busy ? 'Ruhig halten …' : baseline === null ? 'Ausgangslage aufnehmen' : 'Gekippt aufnehmen'}
-          </button>
-          {pitchSign !== null && <p>Richtung erkannt: {pitchSign === 1 ? 'Standard' : 'umgekehrt'}.</p>}
-          {message && (
-            <p role="alert" className="error">
-              {message}
-            </p>
-          )}
-
-          <h3>b) Seitenkante</h3>
-          {edgeCapture ? (
-            <p>Versatz Seitenkante: {fmt(edgeCapture.result.offsetDeg)}°</p>
-          ) : (
-            <ReversalStep
-              motion={motion}
-              posture="edge"
-              pitchSign={pitchSign ?? 1}
-              disabled={pitchSign === null}
-              firstInstruction="Rechte Längskante an eine feste, gerade Kante legen (Türrahmen, Schrank), Oberkante oben."
-              secondInstruction="Gerät um 180° drehen: dieselbe Längskante bleibt anliegend, Oberkante zeigt nach unten."
-              onDone={setEdgeCapture}
-            />
-          )}
-
-          <h3>c) Bildschirm nach unten</h3>
-          <ReversalStep
-            motion={motion}
-            posture="flat_down"
-            pitchSign={pitchSign ?? 1}
-            disabled={edgeCapture === null}
-            firstInstruction="Gerät mit dem Bildschirm nach unten auf eine feste, ebene Fläche legen. Position mit dem Finger markieren."
-            secondInstruction="Gerät auf derselben Stelle um 180° drehen, Bildschirm bleibt unten."
-            onDone={finish}
-          />
-        </>
+        <p className="hint">
+          Einmal pro Gerät, ohne Hülle. Dauert etwa 2 Minuten; du brauchst eine senkrechte Kante (Türrahmen) und einen
+          Tisch. Safari-Tab und Home-Bildschirm-App speichern getrennt.
+        </p>
+      )}
+      <button type="button" className="primary-action" onClick={() => setOpen(true)}>
+        {calibration ? 'Neu kalibrieren' : 'Kalibrierung starten'}
+      </button>
+      {calibration && (
+        <button type="button" className="link-button" onClick={onClear}>
+          Kalibrierung löschen
+        </button>
+      )}
+      {open && (
+        <CalibrationWizard
+          motion={motion}
+          onClose={() => setOpen(false)}
+          onSave={(c) => {
+            onSave(c);
+            setOpen(false);
+          }}
+        />
       )}
     </section>
   );
@@ -263,6 +180,7 @@ function EnvironmentSection({
         motion={motion}
         posture="flat_down"
         pitchSign={calibration?.pitchSign ?? 1}
+        gravitySign={calibration?.gravitySign ?? null}
         disabled={calibration === null}
         firstInstruction="Gerät mit dem Bildschirm nach unten auf das Lineal legen, Oberkante zeigt zum Fahrzeug."
         secondInstruction="Auf derselben Stelle um 180° drehen: Oberkante zeigt vom Fahrzeug weg."
@@ -373,6 +291,7 @@ function CamberSection({
         motion={motion}
         posture="edge"
         pitchSign={calibration?.pitchSign ?? 1}
+        gravitySign={calibration?.gravitySign ?? null}
         disabled={calibration === null}
         firstInstruction="Gewählte Längskante ans Lineal, Oberkante oben."
         secondInstruction="Um 180° drehen: dieselbe Längskante bleibt am Lineal, Oberkante zeigt nach unten."

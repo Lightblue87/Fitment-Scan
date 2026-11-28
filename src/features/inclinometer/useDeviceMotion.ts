@@ -35,6 +35,7 @@ export function useDeviceMotion() {
   );
   const [live, setLive] = useState<GravityVector | null>(null);
   const latest = useRef<GravityVector | null>(null);
+  const latestRotation = useRef<number | null>(null);
   const collector = useRef<GravityVector[] | null>(null);
   const listening = useRef(false);
 
@@ -43,6 +44,10 @@ export function useDeviceMotion() {
     if (!a || a.x === null || a.y === null || a.z === null) return;
     const v = { x: a.x, y: a.y, z: a.z };
     latest.current = v;
+    const r = event.rotationRate;
+    if (r && (r.alpha !== null || r.beta !== null || r.gamma !== null)) {
+      latestRotation.current = Math.hypot(r.alpha ?? 0, r.beta ?? 0, r.gamma ?? 0);
+    }
     collector.current?.push(v);
   }, []);
 
@@ -109,7 +114,13 @@ export function useDeviceMotion() {
     [],
   );
 
-  return { state, live, start, capture };
+  /** Letzter Schwerkraftvektor und Drehrate (°/s, null ohne Gyroskop) */
+  const getLatest = useCallback(
+    () => ({ g: latest.current, rotationDegS: latestRotation.current }),
+    [],
+  );
+
+  return { state, live, start, capture, getLatest };
 }
 
 export type DeviceMotion = ReturnType<typeof useDeviceMotion>;
