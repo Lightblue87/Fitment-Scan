@@ -45,6 +45,8 @@ Kamerazugriff funktioniert nur in einem sicheren Kontext (HTTPS oder localhost).
 - [Grenzen und Annahmen](./docs/limitations.md)
 - [Native iPhone-Option](./docs/native-ios.md)
 - [Offene Fragen](./docs/open-questions.md)
+- [Deployment (nur dokumentiert)](./docs/deployment.md)
+- [Prüfcheckliste Markenname](./docs/trademark-checklist.md)
 - [Entscheidungen (ADR)](./docs/decisions/)
 
 ## Lizenz

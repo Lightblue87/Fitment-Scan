@@ -1,0 +1,26 @@
+# Deployment (nur dokumentiert)
+
+Stand: 2026-11-28. **Es ist nichts eingerichtet.** Keine DNS-Änderung, kein Cloudflare-Konto,
+keine Veröffentlichung ohne ausdrückliche Freigabe (CLAUDE.md, Abschnitte 2 und 14).
+
+## Vorgesehener Ablauf (Cloudflare Pages)
+
+| Einstellung | Wert |
+|---|---|
+| Framework | Vite (statisch) |
+| Build-Befehl | `npm run build` |
+| Ausgabeverzeichnis | `dist` |
+| Node.js | 22 LTS (Projekt nutzt Node 22 lokal) |
+| Produktions-Branch | noch festzulegen (aktuell Entwicklungs-Branch) |
+
+Vor einem Deploy müssen `npm run typecheck`, `npm run lint`, `npm test` und `npm run build` grün sein.
+
+## Subdomain
+
+- Vorschlag: `fitmentscan.lichtblau.vip`
+- Status: DNS-Zugriff nicht bestätigt, **nicht eingerichtet**.
+- Vor der Einrichtung: Freigabe des Auftraggebers, Markenprüfung (siehe `trademark-checklist.md`).
+
+## HTTPS und Kamera
+
+Die Kamera funktioniert nur in einem sicheren Kontext. Produktion ausschließlich über HTTPS.
