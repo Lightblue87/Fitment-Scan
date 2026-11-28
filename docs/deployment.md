@@ -17,6 +17,11 @@ Keine eigene Subdomain und keine DNS-Änderung ohne ausdrückliche Freigabe (CLA
 
 Vor einem Deploy müssen `npm run typecheck`, `npm run lint`, `npm test` und `npm run build` grün sein.
 
+## Hinweise zu Workers Builds
+
+- „Build erneut versuchen“ baut denselben Commit erneut. Eine geänderte Branch-Steuerung greift erst beim nächsten Push.
+- Der Worker-Name in Cloudflare muss mit `name` in `wrangler.jsonc` übereinstimmen (`fitmentscan`).
+
 ## Alternative: Workers mit statischen Assets
 
 `wrangler.jsonc` liefert `dist/` als statische Assets aus (keine Serverlogik).
