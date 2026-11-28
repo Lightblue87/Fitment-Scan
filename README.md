@@ -6,7 +6,7 @@ Mobile-first PWA, die Radhausgeometrie aus einem geführten Kamerascan erfasst u
 ET-Bereiche, Spurplatten, Sturzänderungen und Kollisionsreserven berechnet.
 
 > **Status: Phase 0 (technischer Spike).** Es gibt noch keine validierte Messung.
-> Die App zeigt derzeit nur ein Kamerabild und Browser-Fähigkeiten. Keine Ergebnisse sind gemessen.
+> Die App enthält einen Kamera-Spike (nur Bild) und eine Sturzmessung per Neigungssensor (nicht validiert).
 > Ergebnisse dieses Projekts sind keine Freigängigkeits-, TÜV- oder Betriebssicherheitsaussage.
 
 Verbindliche Vorgaben und Fachlogik: [`CLAUDE.md`](./CLAUDE.md).
@@ -32,6 +32,8 @@ Kamerazugriff funktioniert nur in einem sicheren Kontext (HTTPS oder localhost).
 |---|---|
 | `src/domain/fitment/` | Reine Fitment-Mathematik (ET, Sturz, Reifenmodell, Rotation). Keine Browser-/React-Abhängigkeit. |
 | `src/features/camera/` | Kamera-Spike (nur Anzeige, keine Erkennung) |
+| `src/domain/inclinometer/`, `src/features/inclinometer/` | Sturzmessung per Neigungssensor mit Umschlagmessung, Geräte- und Bodenkalibrierung |
+| `src/storage/` | Lokale Speicherung (localStorage, Übergang bis IndexedDB) |
 | `src/platform/` | Capability Detection, später Plattformverträge |
 | `src/app/` | App-Shell und Styles |
 | `tests/unit/` | Deterministische Referenztests (CLAUDE.md, Abschnitt 13.1) |
@@ -43,6 +45,7 @@ Kamerazugriff funktioniert nur in einem sicheren Kontext (HTTPS oder localhost).
 - [Architektur](./docs/architecture.md)
 - [Messvalidierung und Testplan](./docs/measurement-validation.md)
 - [Grenzen und Annahmen](./docs/limitations.md)
+- [Sturzmessung mit dem Neigungssensor](./docs/inclinometer.md)
 - [Native iPhone-Option](./docs/native-ios.md)
 - [Offene Fragen](./docs/open-questions.md)
 - [Deployment (nur dokumentiert)](./docs/deployment.md)

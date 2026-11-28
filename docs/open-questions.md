@@ -43,3 +43,7 @@ Stand: 2026-11-28. Diese Liste enthält Punkte aus CLAUDE.md und Punkte, die bei
 
 20. Englisch (i18n): **Später**. Bis dahin Texte in Deutsch.
 21. Bei P0-Fehlschlag: Auftraggeber ist mit dem Vorgehen einverstanden. Claude legt die Messdaten vor und schlägt PWA-Optimierung oder nativen Spike vor; die Entscheidung trifft der Auftraggeber.
+
+## Neigungssensor
+
+22. Sturzmessung per Smartphone-Neigungssensor ist eingebaut (`inclinometer.md`). Offen: Test auf dem echten iPhone; Vergleich mit einer Achsvermessung, um die Genauigkeit zu belegen.

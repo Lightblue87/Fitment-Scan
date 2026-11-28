@@ -33,6 +33,7 @@ unabhängige Referenz, keine App-Schätzung.
 |---|---|---|---|---|
 | Messschieber | Außenabstand, Felgenbreite | _zu erfassen_ | _zu erfassen_ | _zu erfassen_ |
 | Neigungsmesser / Wasserwaage | Sturz (grob) | _zu erfassen_ | _zu erfassen_ | Grob; Genauigkeit gegen Zielwert 0,2° nicht ausreichend belegt |
+| iPhone-Neigungssensor in FitmentScan (Umschlagmessung, siehe `inclinometer.md`) | Sturz | _zu erfassen_ | Gerätekalibrierung: _Datum_ | Nicht validiert; nicht unabhängig, wenn der Scan denselben Sensor nutzt |
 | Messuhr / Messlehre | Abstand, Versatz | nicht verfügbar | – | – |
 | Achsvermessung (Werkstatt) | Ist-Sturz als Referenz | nicht verfügbar | – | – |
 | Gedruckter Referenzmarker (Precision Scan) | Maßstab | nicht vorgesehen (markerlos bevorzugt) | – | – |
