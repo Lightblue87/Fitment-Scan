@@ -15,6 +15,11 @@ keine Veröffentlichung ohne ausdrückliche Freigabe (CLAUDE.md, Abschnitte 2 un
 
 Vor einem Deploy müssen `npm run typecheck`, `npm run lint`, `npm test` und `npm run build` grün sein.
 
+## Alternative: Workers mit statischen Assets
+
+`wrangler.jsonc` liefert `dist/` als statische Assets aus (keine Serverlogik).
+Build-Befehl `npm run build`, Deploy-Befehl `npx wrangler deploy`.
+
 ## Subdomain
 
 - Vorschlag: `fitmentscan.lichtblau.vip`
