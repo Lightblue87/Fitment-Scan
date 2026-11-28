@@ -1,7 +1,9 @@
 # Deployment (nur dokumentiert)
 
-Stand: 2026-11-28. **Es ist nichts eingerichtet.** Keine DNS-Änderung, kein Cloudflare-Konto,
-keine Veröffentlichung ohne ausdrückliche Freigabe (CLAUDE.md, Abschnitte 2 und 14).
+Stand: 2026-11-28. Vom Auftraggeber eingerichtet: Cloudflare Worker `fitmentscan` mit Git-Anbindung an
+`Lightblue87/Fitment-Scan` (Workers Builds). Adresse: `https://fitmentscan.qgv45r5fsx.workers.dev`.
+Produktionsbranch: `claude/wizardly-newton-ik0bya` (bis der Stand nach `main` übernommen ist).
+Keine eigene Subdomain und keine DNS-Änderung ohne ausdrückliche Freigabe (CLAUDE.md, Abschnitte 2 und 14).
 
 ## Vorgesehener Ablauf (Cloudflare Pages)
 
