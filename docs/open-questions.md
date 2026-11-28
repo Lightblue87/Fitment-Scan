@@ -46,4 +46,4 @@ Stand: 2026-11-28. Diese Liste enthält Punkte aus CLAUDE.md und Punkte, die bei
 
 ## Neigungssensor
 
-22. Sturzmessung per Smartphone-Neigungssensor ist eingebaut (`inclinometer.md`). Offen: Test auf dem echten iPhone; Vergleich mit einer Achsvermessung, um die Genauigkeit zu belegen.
+22. Sturzmessung per Smartphone-Neigungssensor ist eingebaut (`inclinometer.md`). Auf dem iPhone getestet: Blitz und Kalibrierung funktionieren. Offen: Messung am Fahrzeug; Vergleich mit einer Achsvermessung, um die Genauigkeit zu belegen.

@@ -27,7 +27,7 @@ Code: `src/domain/inclinometer/` (Rechnung, getestet), `src/features/inclinomete
   `applyConstraints`; es werden keine Bilder verarbeitet. Unterstützung ist geräteabhängig
   (Chrome Android; iOS Safari laut WebKit-Bugtracker ab iOS 17, mit offenen Fehlern beim Auslesen
   des Zustands). Nur ein erfolgreicher Schaltversuch zählt; sonst meldet die App „nicht unterstützt“.
-  Die Kamera wird beim Verlassen der Seite bzw. des Bereichs gestoppt. **Auf echtem iPhone ungetestet.**
+  Die Kamera wird beim Verlassen der Seite bzw. des Bereichs gestoppt.
 
 ## 1. Gerätekalibrierung (einmal pro Gerät)
 
@@ -90,4 +90,6 @@ Negativer Sturz = Radoberseite nach innen (CLAUDE.md, 7.1).
 - Platzierungserkennung (`tests/unit/placement.test.ts`).
 - Kompletter Ablauf im Browser mit simulierten Sensordaten inklusive Kalibrier-Dialog (0,6° Versatz,
   Boden 0,4°, Rad 1,5° nach innen): Versatz 0,60° erkannt, Ergebnis −1,90° wie erwartet.
-- **Nicht geprüft:** echtes iPhone oder Android-Gerät, echte Sensorstreuung, iOS-Freigabedialog.
+- **iPhone des Auftraggebers (2026-11-28):** Blitz-Signal funktioniert, Kalibrier-Dialog vollständig
+  durchlaufen. Modell, iOS-Version und Kalibrierwerte noch nicht dokumentiert.
+- **Nicht geprüft:** Android-Gerät, Boden- und Sturzmessung am Fahrzeug, Genauigkeit gegen Referenz.
