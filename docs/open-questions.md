@@ -4,8 +4,8 @@ Stand: 2026-11-28. Diese Liste enthält Punkte aus CLAUDE.md und Punkte, die bei
 
 ## Repository und Projekt
 
-1. **Repository-Name:** CLAUDE.md nennt `FitmentScan`. Das verbundene Repository heißt `lightblue87/fitment-scan`. Soll der Name angeglichen werden?
-2. **Lizenz:** Noch nicht festgelegt.
+1. **Repository-Name:** Auftraggeber wünscht `FitmentScan`. Das Repo heißt noch `Fitment-Scan` (Remote `lightblue87/Fitment-Scan`). **Umbenennung muss im GitHub-Repo-Einstellungsmenü erfolgen**; die Session kann das nicht. Danach die Remote-URL aktualisieren.
+2. **Lizenz:** Erledigt. Proprietär, alle Rechte vorbehalten (`LICENSE`).
 3. **Projekt-Slug:** `fitmentscan` im `package.json` übernommen, bitte bestätigen.
 
 ## Marke, Domain, Store
@@ -16,7 +16,7 @@ Stand: 2026-11-28. Diese Liste enthält Punkte aus CLAUDE.md und Punkte, die bei
 
 ## Branding
 
-7. Logo, finale Farben und Icons fehlen. Das Manifest hat **keine** Icons, daher ist die PWA noch nicht installierbar.
+7. Logo fehlt. Der Auftraggeber liefert es. Bis dahin hat das Manifest **keine** Icons, daher ist die PWA noch nicht installierbar.
 8. Maskable- und native App-Icons werden erst nach Freigabe des Logos erzeugt.
 
 ## Hosting und Auslieferung
@@ -35,7 +35,7 @@ Stand: 2026-11-28. Diese Liste enthält Punkte aus CLAUDE.md und Punkte, die bei
 
 ## Native Option
 
-17. Steht ein Mac und ein reales iPhone (mit und ohne LiDAR) für einen nativen Spike zur Verfügung?
+17. Bestätigt: Mac und iPhone mit LiDAR stehen zur Verfügung. Damit ist der Vergleich PWA / native RGB / native RGB+LiDAR möglich.
 18. Apple-Developer-Mitgliedschaft: Freigabe für Kosten und Konto ausstehend.
 19. Soll der native ARKit-Spike bereits vor Abschluss des PWA-Spikes beginnen?
 

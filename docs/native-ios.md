@@ -49,6 +49,7 @@ Scanzeit, Wiederholbarkeit und Geräteabdeckung.
 
 ## Voraussetzungen und Blocker
 
-- Xcode auf macOS und reale iPhones sind für eine Gerätevalidierung nötig. Ohne Mac oder Testgerät gilt die native Validierung als **Blocker**, nicht als bestanden.
+- Verfügbar laut Auftraggeber: Mac und iPhone mit LiDAR. Damit ist der Vergleich PWA / native RGB / native RGB+LiDAR möglich. Gerätetyp und iOS-Version im Testprotokoll festhalten.
+- Ohne Mac oder Testgerät würde die native Validierung als **Blocker** gelten, nicht als bestanden.
 - Apple-Developer-Mitgliedschaft, Signierung und Bundle-ID (Vorschlag `vip.lichtblau.fitmentscan`) sind nicht eingerichtet und brauchen Freigabe.
 - Keine Registrierung, Gebühren oder Veröffentlichung ohne ausdrückliche Freigabe.

@@ -49,4 +49,4 @@ Kamerazugriff funktioniert nur in einem sicheren Kontext (HTTPS oder localhost).
 
 ## Lizenz
 
-Noch nicht festgelegt (siehe offene Fragen).
+Proprietär, alle Rechte vorbehalten (siehe [`LICENSE`](./LICENSE)).
