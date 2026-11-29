@@ -4,8 +4,10 @@ Zum Einfügen in ChatGPT (oder ein anderes Grafikwerkzeug). Zuerst den **Master-
 danach pro Grafik den jeweiligen **Szenen-Prompt**. Jede Lieferung anschließend mit der
 **Prüfliste** kontrollieren – die Geometrie muss stimmen, sonst misst der Nutzer falsch.
 
-Bereits geliefert und eingebaut (Stil-Referenz): `K3` und `K4`
-(`assets/calibration/01-position-aufrecht.png`, `02-position-kopfueber.png`, Dreh-GIF).
+**Stand 2026-11-29: alle Grafiken geliefert, geprüft und eingebaut** (K1–K6, B1–B2, S1–S3).
+Originale und READMEs: `assets/calibration/`, `assets/boden/`, `assets/sturz/`;
+ausgelieferte Dateien: `public/calibration/`, `public/boden/`, `public/sturz/`.
+Das Briefing bleibt als Vorlage für künftige Grafiken bestehen.
 
 ---
 

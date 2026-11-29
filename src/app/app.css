@@ -232,3 +232,9 @@ button.icon-button:disabled { visibility: hidden; }
 .illustration-img { display: block; width: 100%; height: auto; max-height: 38vh; object-fit: contain; border-radius: 8px; }
 .illustration-busy .illustration-img { opacity: 0.35; }
 .illustration-toggle { display: block; margin: 4px auto 0; }
+.step .illustration { margin-bottom: 8px; }
+details.help { margin: 8px 0; }
+details.help summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--accent); }
+.illustration-toggle-spacer { display: block; height: 44px; }
+/* Gleiche Höhe für Anweisungen von Lage A und B, damit der Mess-Knopf nicht springt */
+.step-instruction { min-height: 4.8em; }

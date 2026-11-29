@@ -15,6 +15,13 @@ import {
   type EnvironmentCalibration,
 } from '../../storage/inclinometerStore';
 import { CalibrationWizard } from './CalibrationWizard';
+import {
+  CamberAIllustration,
+  CamberBIllustration,
+  GroundAIllustration,
+  GroundBIllustration,
+  StandingPositionIllustration,
+} from './illustrations';
 import { ReversalStep } from './ReversalStep';
 import { TorchToggle } from './TorchToggle';
 import { torchSignal } from './torch';
@@ -185,6 +192,8 @@ function EnvironmentSection({
         pitchSign={calibration?.pitchSign ?? 1}
         gravitySign={calibration?.gravitySign ?? null}
         disabled={calibration === null}
+        firstIllustration={GroundAIllustration}
+        secondIllustration={GroundBIllustration}
         firstInstruction="Gerät mit dem Bildschirm nach unten auf das Lineal legen, Oberkante zeigt zum Fahrzeug."
         secondInstruction="Auf derselben Stelle um 180° drehen: Oberkante zeigt vom Fahrzeug weg."
         onDone={(c) => {
@@ -287,6 +296,15 @@ function CamberSection({
           <option value="left">linke Längskante</option>
         </select>
       </label>
+      <details className="help">
+        <summary>Wo stehe ich, damit die rechte Kante anliegt?</summary>
+        <div className="illustration">
+          <StandingPositionIllustration />
+        </div>
+      </details>
+      {edge === 'left' && (
+        <p className="hint">Die Grafiken zeigen die rechte Kante. Bei der linken Kante alles seitenverkehrt.</p>
+      )}
       <p className="hint">
         Bodenwert für dieses Rad: {ground === null ? 'nicht gemessen (Ergebnis dann nur gegen die Senkrechte)' : `${fmt(ground)}°`}
       </p>
@@ -296,6 +314,8 @@ function CamberSection({
         pitchSign={calibration?.pitchSign ?? 1}
         gravitySign={calibration?.gravitySign ?? null}
         disabled={calibration === null}
+        firstIllustration={edge === 'right' ? CamberAIllustration : undefined}
+        secondIllustration={edge === 'right' ? CamberBIllustration : undefined}
         firstInstruction="Gewählte Längskante ans Lineal, Oberkante oben."
         secondInstruction="Um 180° drehen: dieselbe Längskante bleibt am Lineal, Oberkante zeigt nach unten."
         onDone={(c) => {

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ComponentType } from 'react';
 import {
   reversal,
   type Posture,
@@ -24,6 +24,9 @@ interface Props {
   secondInstruction: string;
   onDone: (capture: ReversalCapture) => void;
   disabled?: boolean;
+  /** Anleitungsgrafiken für Lage A und B */
+  firstIllustration?: ComponentType | undefined;
+  secondIllustration?: ComponentType | undefined;
 }
 
 /**
@@ -39,6 +42,8 @@ export function ReversalStep({
   secondInstruction,
   onDone,
   disabled,
+  firstIllustration: FirstIllustration,
+  secondIllustration: SecondIllustration,
 }: Props) {
   const guided = useGuidedCapture(motion);
   const [first, setFirst] = useState<SampleSummary | null>(null);
@@ -84,7 +89,13 @@ export function ReversalStep({
 
   return (
     <div className="step">
-      <p>
+      {(isFirst ? FirstIllustration : SecondIllustration) && (
+        <div className={`illustration${busy ? ' illustration-busy' : ''}`}>
+          {isFirst && FirstIllustration && <FirstIllustration />}
+          {!isFirst && SecondIllustration && <SecondIllustration />}
+        </div>
+      )}
+      <p className="step-instruction">
         <strong>{isFirst ? 'Lage A' : 'Lage B'}:</strong> {isFirst ? firstInstruction : secondInstruction}
       </p>
       <button

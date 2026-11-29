@@ -1,92 +1,12 @@
 /**
- * Schematische, animierte Skizzen für die Mess- und Kalibrierschritte.
- * Bei „Bewegung reduzieren“ zeigen sie den Endzustand ohne Animation (siehe app.css).
+ * Anleitungsgrafiken für Kalibrierung, Boden- und Sturzmessung.
+ * Alle Dateien wurden vom Auftraggeber geliefert und geprüft
+ * (Herkunft und Geometrie: assets/calibration, assets/boden, assets/sturz – jeweils README.md).
+ *
+ * Bewegungsschritte zeigen standardmäßig die Animation (GIF) und lassen sich auf die
+ * statische Zielposition umschalten. Bei „Bewegung reduzieren“ nur die statische Grafik.
  */
-import { useState, type ReactNode } from 'react';
-
-const W = 56;
-const H = 112;
-
-/** iPhone von vorn: Bildschirm und Oberkanten-Markierung */
-function PhoneFront({ x, y, highlightRight = false }: { x: number; y: number; highlightRight?: boolean }) {
-  return (
-    <g>
-      <rect x={x} y={y} width={W} height={H} rx={9} className="ill-phone" />
-      <rect x={x + 4} y={y + 4} width={W - 8} height={H - 8} rx={6} className="ill-screen" />
-      <rect x={x + W / 2 - 9} y={y + 7} width={18} height={5} rx={2.5} className="ill-notch" />
-      <path d={`M${x + W / 2} ${y + 24} l-7 9 h14 z`} className="ill-accent-fill" />
-      <text x={x + W / 2} y={y + 46} className="ill-small" textAnchor="middle">
-        oben
-      </text>
-      {highlightRight && <line x1={x + W} y1={y + 10} x2={x + W} y2={y + H - 10} className="ill-edge" />}
-    </g>
-  );
-}
-
-/** iPhone von hinten (oben = oben): Kamera links oben */
-function PhoneBack({ x, y, cameraRight = false }: { x: number; y: number; cameraRight?: boolean }) {
-  const cx = cameraRight ? x + W - 26 : x + 6;
-  return (
-    <g>
-      <rect x={x} y={y} width={W} height={H} rx={9} className="ill-phone-back" />
-      <rect x={cx} y={y + 6} width={20} height={20} rx={5} className="ill-camera" />
-      <circle cx={cx + 6} cy={y + 12} r={3} className="ill-lens" />
-      <circle cx={cx + 14} cy={y + 20} r={3} className="ill-lens" />
-    </g>
-  );
-}
-
-function Frame({ children, caption }: { children: ReactNode; caption: string }) {
-  return (
-    <svg viewBox="0 0 240 200" className="illustration-svg" role="img" aria-label={caption}>
-      <title>{caption}</title>
-      {children}
-    </svg>
-  );
-}
-
-function Tape({ x, y }: { x: number; y: number }) {
-  return <rect x={x} y={y} width={18} height={8} rx={1} className="ill-tape" />;
-}
-
-export function DirectionBaseIllustration() {
-  return (
-    <Frame caption="iPhone hochkant und gerade halten, Bildschirm zu dir">
-      <line x1={120} y1={10} x2={120} y2={190} className="ill-plumb" />
-      <PhoneFront x={92} y={44} />
-      <text x={128} y={186} className="ill-small">
-        senkrecht
-      </text>
-    </Frame>
-  );
-}
-
-export function DirectionTiltIllustration() {
-  return (
-    <Frame caption="Oberkante nach rechts kippen">
-      <line x1={120} y1={10} x2={120} y2={190} className="ill-plumb" />
-      <g className="ill-anim-tilt">
-        <PhoneFront x={92} y={44} />
-      </g>
-      <path d="M150 40 q22 8 30 28" className="ill-arrow" markerEnd="url(#arrowhead)" />
-      <text x={150} y={30} className="ill-small">
-        ca. 15° nach rechts
-      </text>
-      <ArrowDefs />
-    </Frame>
-  );
-}
-
-/** Vom Auftraggeber gelieferte Grafiken (public/calibration, Herkunft: assets/calibration/README.md) */
-export function EdgeAIllustration() {
-  return (
-    <img
-      src="/calibration/01-position-aufrecht.svg"
-      className="illustration-img"
-      alt="Position 1 von 2: iPhone aufrecht, Display nach vorn, rechte Gehäusekante am Türrahmen"
-    />
-  );
-}
+import { useState } from 'react';
 
 function prefersReducedMotion(): boolean {
   try {
@@ -96,79 +16,115 @@ function prefersReducedMotion(): boolean {
   }
 }
 
-export function EdgeBIllustration() {
-  const [showRotation, setShowRotation] = useState(false);
+interface GuideImageProps {
+  /** Statische Grafik bzw. Zielposition (SVG) */
+  still: string;
+  /** Optionale Bewegungsanleitung (GIF) */
+  animation?: string;
+  alt: string;
+}
+
+export function GuideImage({ still, animation, alt }: GuideImageProps) {
   const reduced = prefersReducedMotion();
+  const canAnimate = animation !== undefined && !reduced;
+  const [showAnimation, setShowAnimation] = useState(canAnimate);
+  const src = canAnimate && showAnimation ? animation : still;
   return (
     <>
-      {showRotation && !reduced ? (
-        <img
-          src="/calibration/02a-drehbewegung.gif"
-          className="illustration-img"
-          alt="Beispiel der Drehbewegung: 180° um die Querachse, gleiche Gehäusekante bleibt am Rahmen"
-        />
-      ) : (
-        <img
-          src="/calibration/02-position-kopfueber.svg"
-          className="illustration-img"
-          alt="Position 2 von 2: iPhone kopfüber, Rückseite nach vorn, gleiche Gehäusekante am Türrahmen"
-        />
-      )}
-      {!reduced && (
-        <button type="button" className="link-button illustration-toggle" onClick={() => setShowRotation((v) => !v)}>
-          {showRotation ? 'Zielposition zeigen' : 'Drehung zeigen'}
+      <img src={src} className="illustration-img" alt={alt} />
+      {/* Platz immer reservieren, damit Knöpfe darunter zwischen den Schritten nicht springen */}
+      {canAnimate ? (
+        <button type="button" className="link-button illustration-toggle" onClick={() => setShowAnimation((v) => !v)}>
+          {showAnimation ? 'Zielposition zeigen' : 'Bewegung zeigen'}
         </button>
+      ) : (
+        <span className="illustration-toggle illustration-toggle-spacer" aria-hidden="true" />
       )}
     </>
   );
 }
 
-function Table() {
-  return <rect x={20} y={10} width={200} height={180} rx={6} className="ill-table" />;
-}
+// ---------- Kalibrierung ----------
 
-export function FlatAIllustration() {
-  return (
-    <Frame caption="Bildschirm nach unten auf den Tisch zwischen die Markierungen legen">
-      <Table />
-      <Tape x={76} y={34} />
-      <Tape x={146} y={158} />
-      <PhoneBack x={92} y={44} />
-      <path d="M120 40 v-22" className="ill-arrow" markerEnd="url(#arrowhead)" />
-      <text x={128} y={26} className="ill-small">
-        Oberkante
-      </text>
-      <text x={26} y={184} className="ill-small">
-        Bildschirm unten · Ansicht von oben
-      </text>
-      <ArrowDefs />
-    </Frame>
-  );
-}
+export const DirectionBaseIllustration = () => (
+  <GuideImage still="/calibration/k1-gerade.svg" alt="Schritt 1: iPhone hochkant und senkrecht, Display zum Nutzer" />
+);
 
-export function FlatBIllustration() {
-  return (
-    <Frame caption="Um 180° drehen und wieder zwischen die Markierungen legen, Bildschirm unten">
-      <Table />
-      <Tape x={76} y={34} />
-      <Tape x={146} y={158} />
-      <g className="ill-anim-spin">
-        <PhoneBack x={92} y={44} />
-        <path d="M120 40 v-22" className="ill-arrow" />
-      </g>
-      <text x={26} y={184} className="ill-small">
-        um 180° drehen · gleiche Stelle
-      </text>
-    </Frame>
-  );
-}
+export const DirectionTiltIllustration = () => (
+  <GuideImage
+    still="/calibration/k2-kippen.svg"
+    animation="/calibration/k2-kippen.gif"
+    alt="Schritt 2: Oberkante um etwa 15 Grad nach rechts kippen, Drehpunkt Mitte der Unterkante"
+  />
+);
 
-function ArrowDefs() {
-  return (
-    <defs>
-      <marker id="arrowhead" viewBox="0 0 10 10" refX={6} refY={5} markerWidth={6} markerHeight={6} orient="auto">
-        <path d="M0 0 L10 5 L0 10 z" className="ill-accent-fill" />
-      </marker>
-    </defs>
-  );
-}
+export const EdgeAIllustration = () => (
+  <GuideImage
+    still="/calibration/01-position-aufrecht.svg"
+    alt="Schritt 3: iPhone aufrecht, Display nach vorn, rechte Gehäusekante am Türrahmen"
+  />
+);
+
+export const EdgeBIllustration = () => (
+  <GuideImage
+    still="/calibration/02-position-kopfueber.svg"
+    animation="/calibration/02a-drehbewegung.gif"
+    alt="Schritt 4: 180 Grad über die Querachse drehen, gleiche Gehäusekante am Türrahmen, Rückseite nach vorn"
+  />
+);
+
+export const FlatAIllustration = () => (
+  <GuideImage
+    still="/calibration/k5-ablegen.svg"
+    alt="Schritt 5: Display nach unten zwischen zwei Klebestreifen auf den Tisch legen, Oberkante oben"
+  />
+);
+
+export const FlatBIllustration = () => (
+  <GuideImage
+    still="/calibration/k6-drehen.svg"
+    animation="/calibration/k6-drehen.gif"
+    alt="Schritt 6: um 180 Grad in der Tischebene drehen und wieder zwischen die Markierungen legen"
+  />
+);
+
+// ---------- Bodenneigung ----------
+
+export const GroundAIllustration = () => (
+  <GuideImage
+    still="/boden/b1-boden-a.svg"
+    alt="Lage A: Lineal quer zum Fahrzeug neben dem Reifen, iPhone mit Display nach unten, Oberkante zum Fahrzeug"
+  />
+);
+
+export const GroundBIllustration = () => (
+  <GuideImage
+    still="/boden/b2-boden-b.svg"
+    animation="/boden/b2-boden-b.gif"
+    alt="Lage B: um 180 Grad um die Hochachse gedreht, Oberkante vom Fahrzeug weg, Display bleibt unten"
+  />
+);
+
+// ---------- Sturz ----------
+
+export const CamberAIllustration = () => (
+  <GuideImage
+    still="/sturz/s1-sturz-a.svg"
+    alt="Lage A: Lineal an den Felgenhörnern, iPhone mit der rechten Kante am Lineal, Display zum Nutzer, Oberkante oben"
+  />
+);
+
+export const CamberBIllustration = () => (
+  <GuideImage
+    still="/sturz/s2-sturz-b.svg"
+    animation="/sturz/s2-sturz-b.gif"
+    alt="Lage B: 180 Grad über die Querachse gedreht, gleiche Kante am Lineal, kopfüber, Rückseite zum Nutzer"
+  />
+);
+
+export const StandingPositionIllustration = () => (
+  <GuideImage
+    still="/sturz/s3-seiten.svg"
+    alt="Standort je Rad: links hinter dem Rad mit Blick nach vorn, rechts vor dem Rad mit Blick nach hinten"
+  />
+);

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="480" viewBox="0 0 720 480" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+  <title id="title">FitmentScan – Sturz messen, Lage B</title>
+  <desc id="desc">Blick von hinten in Fahrtrichtung auf das linke Vorderrad. Das iPhone dreht um die Querachse durch seine Mitte, die in das Lineal zeigt. Dieselbe Gehäusekante bleibt auf der Linealebene; Rad und Lineal behalten ihre Neigung. Endlage: Rückseite zum Betrachter, Oberkante unten, Kamera unten rechts.</desc>
+  <defs>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1d242d"/><stop offset="1" stop-color="#101419"/></linearGradient>
+    <linearGradient id="rubber" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#424b54"/><stop offset=".45" stop-color="#21272e"/><stop offset="1" stop-color="#101419"/></linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dce3e9"/><stop offset=".45" stop-color="#77828f"/><stop offset="1" stop-color="#b0bbc6"/></linearGradient>
+    <linearGradient id="aluminium" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#818b96"/><stop offset=".25" stop-color="#d6dce1"/><stop offset=".5" stop-color="#f1f3f5"/><stop offset=".8" stop-color="#b7c0c8"/><stop offset="1" stop-color="#89939e"/></linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f3f5f7"/><stop offset=".5" stop-color="#9ba5af"/><stop offset="1" stop-color="#e1e6eb"/></linearGradient>
+    <linearGradient id="display" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#123d30"/><stop offset="1" stop-color="#09241c"/></linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#202831"/><stop offset="1" stop-color="#171d24"/></linearGradient>
+    <linearGradient id="back" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8493a3"/><stop offset=".55" stop-color="#647488"/><stop offset="1" stop-color="#465567"/></linearGradient>
+    <linearGradient id="camera" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9ba8b5"/><stop offset="1" stop-color="#4f5c6b"/></linearGradient>
+    <radialGradient id="lens"><stop stop-color="#253c55"/><stop offset=".46" stop-color="#121d28"/><stop offset="1" stop-color="#080b10"/></radialGradient>
+  </defs>
+  <rect x=".5" y=".5" width="719" height="479" rx="24" fill="url(#card)" stroke="#303943"/>
+  <text x="30" y="36" font-size="14" font-weight="700" letter-spacing="1.7" fill="#8e9baa">FITMENT<tspan fill="#41f289">SCAN</tspan> / SENSOR</text>
+  <rect x="30" y="58" width="47" height="31" rx="8" fill="#23392f"/>
+  <text x="53.5" y="79" text-anchor="middle" font-size="16" font-weight="700" fill="#78edaa">B</text>
+  <text x="91" y="79" font-size="23" font-weight="700" fill="#f2f5f8">Sturz messen</text>
+  <text x="91" y="103" font-size="14" fill="#b7c2cf">Lage B: kopfüber, gleiche Kante</text>
+  <!-- Zwei Ansichten, identischer Messaufbau. -->
+  <rect x="30" y="122" width="268" height="282" rx="13" fill="url(#panel)" stroke="#303943"/>
+  <rect x="310" y="122" width="380" height="282" rx="13" fill="url(#panel)" stroke="#303943"/>
+<text x="44" y="143" font-size="11" font-weight="700" letter-spacing="1" fill="#8e9baa">BEWEGUNGSBEISPIEL</text>
+    <text x="48" y="201" font-size="48" font-weight="700" fill="#41f289">180°</text>
+    <text x="49" y="224" font-size="14" fill="#b7c2cf">Rückseite</text>
+    <path d="M48 241 H280" stroke="#37414c"/>
+    <text x="48" y="263" font-size="12" font-weight="700" fill="#f2f5f8">Drehung über die Querachse</text>
+    <text x="48" y="281" font-size="12" fill="#b7c2cf">Achse zeigt in das Lineal.</text>
+    <text x="48" y="298" font-size="12" fill="#b7c2cf">Gleiche Gehäusekante bleibt anliegend.</text>
+    <path d="M53 324 H275" stroke="#52606b" stroke-width="2"/>
+    <path d="M53 324 H275.000" stroke="#41f289" stroke-width="2.5"/><circle cx="53" cy="324" r="3.4" fill="#41f289" stroke="#17231f" stroke-width=".8"/><text x="53" y="345" font-size="11" text-anchor="middle" fill="#b7c2cf">0°</text><circle cx="90" cy="324" r="3.4" fill="#41f289" stroke="#17231f" stroke-width=".8"/><text x="90" y="345" font-size="11" text-anchor="middle" fill="#b7c2cf">30°</text><circle cx="127" cy="324" r="3.4" fill="#41f289" stroke="#17231f" stroke-width=".8"/><text x="127" y="345" font-size="11" text-anchor="middle" fill="#b7c2cf">60°</text><circle cx="164" cy="324" r="3.4" fill="#41f289" stroke="#17231f" stroke-width=".8"/><text x="164" y="345" font-size="11" text-anchor="middle" fill="#b7c2cf">90°</text><circle cx="201" cy="324" r="3.4" fill="#41f289" stroke="#17231f" stroke-width=".8"/><text x="201" y="345" font-size="11" text-anchor="middle" fill="#b7c2cf">120°</text><circle cx="238" cy="324" r="3.4" fill="#41f289" stroke="#17231f" stroke-width=".8"/><text x="238" y="345" font-size="11" text-anchor="middle" fill="#b7c2cf">150°</text><circle cx="275" cy="324" r="5" fill="#41f289" stroke="#17231f" stroke-width=".8"/><text x="275" y="345" font-size="11" text-anchor="middle" fill="#78edaa">180°</text><text x="164" y="380" text-anchor="middle" font-size="11" fill="#8e9baa">Drehwinkel · kein Messwert</text>
+  <text x="324" y="143" font-size="11" font-weight="700" letter-spacing="1" fill="#8e9baa">VON HINTEN · BLICK IN FAHRTRICHTUNG</text>
+  <!-- Längsansicht: Lot und Fahrzeugkoordinaten sind fest, alle Messteile um +5 Grad gedreht. -->
+  <text x="326" y="163" font-size="12" font-weight="700" fill="#41f289">negativer Sturz: Oberseite nach innen</text>
+  <text x="326" y="179" font-size="11" fill="#b7c2cf">übertrieben dargestellt</text>
+  <path d="M337 368 H672" stroke="#52606b" stroke-width="1.2"/>
+  <path d="M337 372 H672" stroke="#303943" stroke-width="3"/>
+  <!-- Lot geht durch den Drehpunkt der äußeren Felgenebene. -->
+  <path d="M488 183 V367" stroke="#a4b1bf" stroke-width="1.25" stroke-dasharray="5 5"/>
+  <text x="477" y="199" text-anchor="end" font-size="11" fill="#b7c2cf">Lot</text>
+  <!-- Winkelbogen, exakt 5 Grad zwischen Lot und Felgenebene, Mittelpunkt 488/274. -->
+  <!-- Außen links, innen rechts. Der Reifen ist gegenüber dem Felgenhorn nach innen versetzt. -->
+  <g transform="rotate(5 488 274)">
+    <path d="M507 188 Q501 192 501 205 V343 Q501 356 507 360 H566 Q573 355 573 343 V205 Q573 192 566 188 Z" fill="url(#rubber)" stroke="#0c1015" stroke-width="1.7"/>
+    <g stroke="#59636c" stroke-width="1" fill="none" opacity=".5"><path d="M522 192 V356 M536 192 V356 M550 192 V356 M562 192 V356"/><path d="M522 207 l14 8 M536 234 l14 -8 M522 260 l14 8 M536 287 l14 -8 M522 313 l14 8 M536 340 l14 -8"/></g>
+    <!-- Felgenquerschnitt mit nach außen hervorstehenden Felgenhörnern. -->
+    <path d="M488 211 H543 V220 H514 V328 H543 V337 H488 V329 H503 V219 H488 Z" fill="url(#rim)" stroke="#aeb9c4" stroke-width=".9"/>
+    <path d="M514 221 H542 V327 H514" stroke="#6e7c89" stroke-width="1" fill="#222c35" opacity=".85"/>
+    <!-- Lineal hat seine rechte Fläche auf den beiden Felgenhörnern. -->
+    <rect x="477" y="187" width="11" height="174" rx="1" fill="url(#aluminium)" stroke="#e1e6eb" stroke-width=".7"/>
+    <path d="M480 190 V358" stroke="#f3f5f8" stroke-width=".7"/>
+    <g fill="#41f289" stroke="#13251d" stroke-width="1"><circle cx="488" cy="215" r="3.6"/><circle cx="488" cy="333" r="3.6"/></g>
+<rect x="419" y="214.0000" width="58" height="120.0000" rx="8.0000" fill="url(#metal)" stroke="#dce3e9" stroke-width=".65"/><g transform="translate(0 274.00000) scale(1 1.00000000) translate(0 -274)"><rect x="419" y="214" width="58" height="120" rx="10" fill="url(#metal)" stroke="#e0e6eb" stroke-width=".85"/>
+<rect x="421" y="216" width="54" height="116" rx="8.5" fill="url(#back)" stroke="#acb9c5" stroke-width=".6"/>
+<rect x="445" y="301" width="27" height="28" rx="6" fill="url(#camera)" stroke="#aab7c4" stroke-width=".8"/>
+<circle cx="464" cy="308" r="5.1" fill="#111820" stroke="#b4c0cb" stroke-width=".8"/><circle cx="464" cy="308" r="3.8" fill="url(#lens)"/><circle cx="463" cy="307" r=".75" fill="#668daf" opacity=".8"/><circle cx="452" cy="315" r="5.1" fill="#111820" stroke="#b4c0cb" stroke-width=".8"/><circle cx="452" cy="315" r="3.8" fill="url(#lens)"/><circle cx="451" cy="314" r=".75" fill="#668daf" opacity=".8"/><circle cx="464" cy="322" r="5.1" fill="#111820" stroke="#b4c0cb" stroke-width=".8"/><circle cx="464" cy="322" r="3.8" fill="url(#lens)"/><circle cx="463" cy="321" r=".75" fill="#668daf" opacity=".8"/><circle cx="452" cy="324" r="2.2" fill="#f2e9cc" stroke="#d5d8d8" stroke-width=".4"/><circle cx="452" cy="306" r="1.65" fill="#202a35"/></g><path d="M403 274 H419" stroke="#a4b1bf" stroke-width="1.1" stroke-dasharray="3 3"/><circle cx="477" cy="274" r="2.2" fill="#41f289"/><path d="M477 224.0000 V324.0000" stroke="#41f289" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <!-- Sichtbarer Winkelbogen oberhalb der Linealkante, exakt 5 Grad. -->
+  <path d="M488 184 A90 90 0 0 1 495.844 184.342" fill="none" stroke="#41f289" stroke-width="2.3" stroke-linecap="round"/>
+  <path d="M488 183 V196" stroke="#a4b1bf" stroke-width="1.25" stroke-dasharray="4 3"/>
+  <!-- Richtung und Kontakt, außerhalb der gedrehten Baugruppe. -->
+<g fill="none" stroke="#41f289" stroke-width="1.2"><path d="M472.684 322.851 L453 349 H409"/></g><text x="326" y="337" font-size="11" fill="#78edaa">gleiche Kante</text><text x="326" y="350" font-size="11" fill="#78edaa">am Lineal</text>
+  <path d="M576 267 H659 M651 261 L659 267 L651 273" fill="none" stroke="#41f289" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="583" y="246" font-size="11" fill="#41f289">Fahrzeug-</text><text x="583" y="259" font-size="11" fill="#41f289">innenseite</text>
+  <text x="500" y="388" text-anchor="middle" font-size="12" fill="#b7c2cf">außen links · innen rechts</text>
+  <path d="M30 415 H690" stroke="#37414c" stroke-width="1"/>
+  <text x="30" y="448" font-size="15" fill="#e5e9ef">Um 180° über die Querachse drehen, gleiche Kante bleibt am Lineal.</text>
+</svg>
