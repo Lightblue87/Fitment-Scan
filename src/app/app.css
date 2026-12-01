@@ -13,7 +13,8 @@
   --surface-2: #1d242d;
   --border: rgba(154, 164, 178, 0.22);
   --fg: #f4f6f8;
-  --muted: #9aa4b2;
+  /* Nebentext mindestens 8:1 auf allen Flächen (Lesbarkeit bei Blendung) */
+  --muted: #b4bcc8;
   --accent: #41f289;
   --on-accent: #0c0e14;
   --danger: #fca5a5;
@@ -35,12 +36,31 @@
     --surface-2: #f4f6f8;
     --border: rgba(20, 24, 31, 0.14);
     --fg: #14181f;
-    --muted: #4b5563;
-    --accent: #15803d;
+    --muted: #414a57;
+    --accent: #166534;
     --on-accent: #ffffff;
-    --danger: #b91c1c;
+    --danger: #991b1b;
     --warning: #a16207;
     color-scheme: light;
+  }
+}
+
+/* Bedienungshilfe „Kontrast erhöhen“: Nebentext in Textnähe, kräftigere Rahmen */
+@media (prefers-contrast: more) {
+  :root {
+    --muted: #dfe3e8;
+    --border: rgba(244, 246, 248, 0.55);
+    --surface: #10141b;
+    --surface-2: #171c24;
+  }
+}
+@media (prefers-contrast: more) and (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) {
+    --muted: #1f2630;
+    --border: rgba(20, 24, 31, 0.5);
+    --accent: #14532d;
+    --surface: #ffffff;
+    --surface-2: #ffffff;
   }
 }
 
@@ -88,6 +108,7 @@ a { color: var(--fg); text-underline-offset: 3px; }
   display: flex;
   align-items: center;
   gap: 8px;
+  min-height: 44px;
   color: var(--fg);
   text-decoration: none;
   font-weight: 700;
@@ -158,7 +179,8 @@ a { color: var(--fg); text-underline-offset: 3px; }
   padding: 16px;
   margin-bottom: 16px;
 }
-.card-header { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.card-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.card-header > a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; }
 .card.callout { border-color: var(--warning); }
 .card.empty { text-align: center; }
 
@@ -329,8 +351,8 @@ button.icon-button:disabled { visibility: hidden; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 40px;
-  min-width: 40px;
+  min-height: 44px;
+  min-width: 44px;
   padding: 0 12px;
   border-radius: 10px;
   border: 1px solid var(--border);
@@ -531,6 +553,85 @@ details.help[open] summary { color: var(--fg); }
 /* ---------- 8. Grafiken ---------- */
 .illustration { position: relative; }
 .illustration-img { display: block; width: 100%; height: auto; max-height: 38vh; object-fit: contain; border-radius: 8px; }
+/* Grafik ist antippbar: öffnet die Vollbildansicht */
+button.illustration-zoom {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  border-radius: 12px;
+}
+.illustration-zoom-badge {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(12, 14, 20, 0.78);
+  color: #f4f6f8;
+  border: 1px solid rgba(244, 246, 248, 0.35);
+}
+.illustration-zoom-badge svg { width: 18px; height: 18px; }
+
+.image-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+}
+.image-viewer-stage {
+  /* Nicht vom Flex-Container stauchen lassen; gedreht ist der Rahmen breiter als der Bildschirm */
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+}
+/* Hochkant: Grafik um 90° drehen, damit sie die Bildschirmlänge nutzt */
+.image-viewer-stage.is-rotated {
+  width: 100vh;
+  width: 100dvh;
+  height: 100vw;
+  transform: rotate(90deg);
+}
+/* <picture> nimmt nicht an der Größenberechnung teil, das Bild füllt die Fläche */
+picture { display: contents; }
+.image-viewer-img { display: block; width: 100%; height: 100%; object-fit: contain; }
+button.image-viewer-close {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  right: 12px;
+  width: 48px;
+  height: 48px;
+  min-height: 48px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 246, 248, 0.5);
+  background: rgba(12, 14, 20, 0.8);
+  color: #f4f6f8;
+}
+button.image-viewer-close svg { width: 22px; height: 22px; }
+.image-viewer-hint {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  margin: 0;
+  text-align: center;
+  color: #dfe3e8;
+  font-size: var(--text-sm);
+}
 .illustration-busy .illustration-img { opacity: 0.35; }
 .illustration-toggle { display: block; margin: 4px auto 0; }
 .illustration-toggle-spacer { display: block; height: 44px; }

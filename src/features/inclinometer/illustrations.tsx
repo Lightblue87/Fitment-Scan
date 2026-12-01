@@ -6,7 +6,8 @@
  * Bewegungsschritte zeigen standardmäßig die Animation (GIF) und lassen sich auf die
  * statische Zielposition umschalten. Bei „Bewegung reduzieren“ nur die statische Grafik.
  */
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { CloseIcon, ZoomIcon } from '../../components/Icons';
 
 function prefersReducedMotion(): boolean {
   try {
@@ -19,19 +20,84 @@ function prefersReducedMotion(): boolean {
 interface GuideImageProps {
   /** Statische Grafik bzw. Zielposition (SVG) */
   still: string;
-  /** Optionale Bewegungsanleitung (GIF) */
+  /** Optionale Bewegungsanleitung (GIF, überall abspielbar) */
   animation?: string;
+  /** Kleinere WebP-Fassung der Animation, falls sie kleiner als das GIF ist */
+  animationWebp?: string;
   alt: string;
 }
 
-export function GuideImage({ still, animation, alt }: GuideImageProps) {
+/** Bild mit optionaler WebP-Quelle; der Browser wählt die erste unterstützte. */
+function Picture({ src, webp, alt, className }: { src: string; webp?: string | undefined; alt: string; className: string }) {
+  if (!webp) return <img src={src} className={className} alt={alt} />;
+  return (
+    <picture>
+      <source srcSet={webp} type="image/webp" />
+      <img src={src} className={className} alt={alt} />
+    </picture>
+  );
+}
+
+/**
+ * Vollbildansicht: nutzt die ganze Bildschirmlänge. Hochkant wird die 3:2-Grafik um 90° gedreht,
+ * damit Beschriftungen etwa doppelt so groß erscheinen wie in der Seite.
+ */
+function ImageViewer({
+  src,
+  webp,
+  alt,
+  onClose,
+}: {
+  src: string;
+  webp?: string | undefined;
+  alt: string;
+  onClose: () => void;
+}) {
+  const [portrait, setPortrait] = useState(() => window.innerHeight > window.innerWidth);
+
+  useEffect(() => {
+    const onResize = () => setPortrait(window.innerHeight > window.innerWidth);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('resize', onResize);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('resize', onResize);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [onClose]);
+
+  return (
+    <div className="image-viewer" role="dialog" aria-modal="true" aria-label="Grafik vergrößert" onClick={onClose}>
+      <div className={`image-viewer-stage${portrait ? ' is-rotated' : ''}`}>
+        <Picture src={src} webp={webp} alt={alt} className="image-viewer-img" />
+      </div>
+      <button type="button" className="image-viewer-close" aria-label="Vergrößerung schließen" onClick={onClose}>
+        <CloseIcon />
+      </button>
+      {portrait && <p className="image-viewer-hint">Zum Lesen das iPhone quer halten</p>}
+    </div>
+  );
+}
+
+export function GuideImage({ still, animation, animationWebp, alt }: GuideImageProps) {
   const reduced = prefersReducedMotion();
   const canAnimate = animation !== undefined && !reduced;
   const [showAnimation, setShowAnimation] = useState(canAnimate);
-  const src = canAnimate && showAnimation ? animation : still;
+  const [zoomed, setZoomed] = useState(false);
+  const animated = canAnimate && showAnimation;
+  const src = animated ? (animation ?? still) : still;
+  const webp = animated ? animationWebp : undefined;
+
   return (
     <>
-      <img src={src} className="illustration-img" alt={alt} />
+      <button type="button" className="illustration-zoom" onClick={() => setZoomed(true)} aria-label={`${alt}. Antippen zum Vergrößern`}>
+        <Picture src={src} webp={webp} alt="" className="illustration-img" />
+        <span className="illustration-zoom-badge" aria-hidden="true">
+          <ZoomIcon />
+        </span>
+      </button>
       {/* Platz immer reservieren, damit Knöpfe darunter zwischen den Schritten nicht springen */}
       {canAnimate ? (
         <button type="button" className="link-button illustration-toggle" onClick={() => setShowAnimation((v) => !v)}>
@@ -40,6 +106,7 @@ export function GuideImage({ still, animation, alt }: GuideImageProps) {
       ) : (
         <span className="illustration-toggle illustration-toggle-spacer" aria-hidden="true" />
       )}
+      {zoomed && <ImageViewer src={src} webp={webp} alt={alt} onClose={() => setZoomed(false)} />}
     </>
   );
 }
@@ -54,6 +121,7 @@ export const DirectionTiltIllustration = () => (
   <GuideImage
     still="/calibration/k2-kippen.svg"
     animation="/calibration/k2-kippen.gif"
+    animationWebp="/calibration/k2-kippen.webp"
     alt="Schritt 2: Oberkante um etwa 15 Grad nach rechts kippen, Drehpunkt Mitte der Unterkante"
   />
 );
@@ -69,6 +137,7 @@ export const EdgeBIllustration = () => (
   <GuideImage
     still="/calibration/02-position-kopfueber.svg"
     animation="/calibration/02a-drehbewegung.gif"
+    animationWebp="/calibration/02a-drehbewegung.webp"
     alt="Schritt 4: 180 Grad über die Querachse drehen, gleiche Gehäusekante am Türrahmen, Rückseite nach vorn"
   />
 );
@@ -84,6 +153,7 @@ export const FlatBIllustration = () => (
   <GuideImage
     still="/calibration/k6-drehen.svg"
     animation="/calibration/k6-drehen.gif"
+    animationWebp="/calibration/k6-drehen.webp"
     alt="Schritt 6: um 180 Grad in der Tischebene drehen und wieder zwischen die Markierungen legen"
   />
 );

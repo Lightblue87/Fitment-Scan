@@ -62,6 +62,11 @@ hinten rechts → hinten links), nach vier Rädern zur Zusammenfassung.
 
 Produktkontext für Designarbeit: `PRODUCT.md`.
 
+**Lesbarkeit draußen (Audit 2026-12-01):** Nebentext mindestens 8:1 (dunkel) bzw. 7,9:1 (hell);
+Unterstützung für „Kontrast erhöhen“ (`prefers-contrast: more`); Anleitungsgrafiken antippbar mit
+Vollbildansicht (hochkant um 90° gedreht); Tippflächen mindestens 44 px; Animationen als WebP, wo kleiner
+als das GIF (K2, K4, K6), sonst GIF.
+
 Gemeinsamer Zustand (`src/app/AppState.tsx`): Bewegungssensor, Kalibrierung, Standort, Messungen.
 Er liegt über allen Seiten, damit der Sensor beim Seitenwechsel aktiv bleibt. Die Kamera für das
 Blitz-Signal wird nur auf Mess- und Kalibrierseiten offen gehalten.

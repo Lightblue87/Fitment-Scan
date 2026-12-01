@@ -22,6 +22,8 @@ anfordern, mit diesem Zusatz zum Master-Prompt:
 > Untertitel, Statuspunkt und ohne Fußzeile. Transparenter Hintergrund. Format 3:2 (720 × 480),
 > Objekt mittig und möglichst groß. Erlaubt bleiben nur Beschriftungen direkt an Bauteilen
 > (z. B. „Felgenhorn“, „Türrahmen“, „Kontaktkante“, Pfeil „zum Fahrzeug“) und Winkelangaben.
+> **Schrift mindestens 28 px** (in der 720-px-Vorlage), kurze Beschriftungen, höchstens 3 bis 4 pro Grafik:
+> Die App zeigt die Grafik auf dem iPhone etwa halb so breit; kleinere Schrift ist draußen nicht lesbar.
 > Gleiche Geometrie, Farben und Dateinamen wie bisher, mit dem Zusatz `-clean`
 > (z. B. `s1-sturz-a-clean.svg`).
 
