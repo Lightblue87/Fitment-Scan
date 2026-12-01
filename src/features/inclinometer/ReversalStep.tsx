@@ -93,7 +93,9 @@ export function ReversalStep({
   return (
     <div className="step">
       {Illustration && (
-        <div className={`illustration${busy ? ' illustration-busy' : ''}`}>
+        <div
+          className={`illustration${guided.phase === 'countdown' || guided.phase === 'measuring' ? ' illustration-busy' : ''}`}
+        >
           <Illustration />
         </div>
       )}

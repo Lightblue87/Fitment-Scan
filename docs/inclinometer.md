@@ -31,15 +31,20 @@ Code: `src/domain/inclinometer/` (Rechnung, getestet), `src/features/inclinomete
 
 ## 1. Gerätekalibrierung (einmal pro Gerät)
 
-Geführter Dialog mit animierten Skizzen, sechs Schritte, Knopf „Kalibrieren“ immer an derselben Stelle.
+Geführter Dialog mit Grafiken, fünf Schritte, Knopf „Kalibrieren“ immer an derselben Stelle.
 Gilt pro Browser bzw. installierter App: Safari-Tab und installierte PWA speichern getrennt.
 
-1. **Gerade halten:** hochkant, Bildschirm zu dir. Bestimmt die Schwerkraft-Richtung des Geräts.
-2. **Nach rechts kippen:** ca. 15°. Erkennt eine abweichende Achsenrichtung.
-3. **Seitenkante anlegen:** rechte Längskante an eine feste, senkrechte Kante (Türrahmen), Oberkante oben.
-4. **Um 180° drehen:** dieselbe Kante bleibt anliegend, Oberkante unten, Rückseite zum Nutzer.
-5. **Bildschirm nach unten ablegen:** auf eine markierte Stelle eines Tisches.
-6. **Drehen und wieder ablegen:** 180° gedreht auf dieselbe Stelle.
+1. **Nach rechts kippen (freihändig):** hochkant halten, antippen, Oberkante zügig nach rechts kippen.
+   Kein Stillhalten nötig: Die App mittelt die Ausgangslage beim Antippen kurz und erkennt die Kippung
+   live ab 8°. Bestimmt Schwerkraft-Richtung und Achsenrichtung des Geräts. Eine Kippung nach links gilt
+   zunächst als Bedienfehler und wird erst bei zweimaliger Wiederholung übernommen.
+2. **Seitenkante anlegen:** rechte Längskante an eine feste, senkrechte Kante (Türrahmen), Oberkante oben.
+3. **Um 180° drehen:** dieselbe Kante bleibt anliegend, Oberkante unten, Rückseite zum Nutzer.
+4. **Bildschirm nach unten ablegen:** auf eine markierte Stelle eines Tisches.
+5. **Drehen und wieder ablegen:** 180° gedreht auf dieselbe Stelle.
+
+Nur die Schritte 2 bis 5 verlangen Ruhe (Anlage an Türrahmen bzw. Tisch); dort wartet die App auf eine
+ruhige Lage und zählt dann von 3 herunter. Während des Positionierens bleibt die Grafik voll sichtbar.
 
 Ergebnis: Versatz Seitenkante, Versatz Bildschirm unten, Richtung, größte Streuung. Zur Kontrolle zeigt
 der Dialog auch die Neigung von Türrahmen und Tisch; diese gehören nicht zum Gerät.
@@ -91,5 +96,5 @@ Negativer Sturz = Radoberseite nach innen (CLAUDE.md, 7.1).
 - Kompletter Ablauf im Browser mit simulierten Sensordaten inklusive Kalibrier-Dialog (0,6° Versatz,
   Boden 0,4°, Rad 1,5° nach innen): Versatz 0,60° erkannt, Ergebnis −1,90° wie erwartet.
 - **iPhone des Auftraggebers (2026-11-28):** Blitz-Signal funktioniert, Kalibrier-Dialog vollständig
-  durchlaufen. Modell, iOS-Version und Kalibrierwerte noch nicht dokumentiert.
+  durchlaufen. **2026-12-01:** freihändiger Kippschritt blieb hängen (zu strenge Ruheprüfung) → umgebaut. Modell, iOS-Version und Kalibrierwerte noch nicht dokumentiert.
 - **Nicht geprüft:** Android-Gerät, Boden- und Sturzmessung am Fahrzeug, Genauigkeit gegen Referenz.

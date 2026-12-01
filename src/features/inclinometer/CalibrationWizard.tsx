@@ -1,12 +1,7 @@
 import { useEffect, useState, type ComponentType } from 'react';
-import {
-  pitchSignFromDirectionTest,
-  reversal,
-  type DeviceCalibration,
-} from '../../domain/inclinometer/inclinometer';
+import { reversal, type DeviceCalibration } from '../../domain/inclinometer/inclinometer';
 import { newId } from '../../storage/inclinometerStore';
 import {
-  DirectionBaseIllustration,
   DirectionTiltIllustration,
   EdgeAIllustration,
   EdgeBIllustration,
@@ -16,9 +11,10 @@ import {
 import { ArrowLeftIcon, CloseIcon } from '../../components/Icons';
 import { TorchToggle } from './TorchToggle';
 import type { DeviceMotion } from './useDeviceMotion';
+import { DIRECTION_THRESHOLD_DEG, useDirectionTest } from './useDirectionTest';
 import { describeGuidedFailure, useGuidedCapture, type GuidedStep } from './useGuidedCapture';
 
-type StepId = 'direction_base' | 'direction_tilt' | 'edge_a' | 'edge_b' | 'flat_a' | 'flat_b';
+type StepId = 'direction' | 'edge_a' | 'edge_b' | 'flat_a' | 'flat_b';
 
 interface StepDef {
   id: StepId;
@@ -29,15 +25,9 @@ interface StepDef {
 
 const STEPS: readonly StepDef[] = [
   {
-    id: 'direction_base',
-    title: 'Gerade halten',
-    text: 'Halte das iPhone hochkant und gerade vor dir, Bildschirm zu dir. Tippe auf „Kalibrieren“ und halte es ruhig, bis der Doppelton kommt.',
-    Illustration: DirectionBaseIllustration,
-  },
-  {
-    id: 'direction_tilt',
+    id: 'direction',
     title: 'Nach rechts kippen',
-    text: 'Tippe auf „Kalibrieren“ und kippe dann die Oberkante nach rechts, etwa 15° (nicht mehr als 25°). In der Schräglage ruhig halten.',
+    text: 'iPhone hochkant vor dir halten, Bildschirm zu dir. „Kalibrieren“ tippen, dann die Oberkante zügig etwa 15° nach rechts kippen. Stillhalten ist nicht nötig.',
     Illustration: DirectionTiltIllustration,
   },
   {
@@ -80,10 +70,9 @@ interface Readings {
 function guidedStepFor(id: StepId, gravitySign: 1 | -1 | null): GuidedStep {
   const opposite = gravitySign === null ? null : gravitySign === 1 ? -1 : 1;
   switch (id) {
-    case 'direction_base':
-      return { posture: 'edge', requireMovement: false, expectedMainSign: null, capture: { durationMs: 800, maxStdDeg: 1 } };
-    case 'direction_tilt':
-      return { posture: 'edge', requireMovement: true, expectedMainSign: gravitySign, capture: { durationMs: 800, maxStdDeg: 1 } };
+    case 'direction':
+      // Wird über useDirectionTest erledigt, nicht über die Ruhe-Messung
+      return { posture: 'edge', requireMovement: false, expectedMainSign: null };
     case 'edge_a':
       return { posture: 'edge', requireMovement: false, expectedMainSign: gravitySign };
     case 'edge_b':
@@ -104,6 +93,8 @@ interface Props {
 /** Geführte Gerätekalibrierung als Vollbild-Dialog. */
 export function CalibrationWizard({ motion, onSave, onClose }: Props) {
   const guided = useGuidedCapture(motion);
+  const direction = useDirectionTest(motion);
+  const [leftOnce, setLeftOnce] = useState(false);
   const [index, setIndex] = useState(0);
   const [readings, setReadings] = useState<Readings>({ maxStd: 0 });
   const [message, setMessage] = useState('');
@@ -111,7 +102,9 @@ export function CalibrationWizard({ motion, onSave, onClose }: Props) {
   const done = index >= STEPS.length;
   const step = STEPS[Math.min(index, STEPS.length - 1)] ?? STEPS[0];
   if (!step) throw new Error("Keine Kalibrierschritte definiert");
-  const busy = guided.phase !== 'idle';
+  const busy = guided.phase !== 'idle' || direction.watching;
+  // Grafik nur abdunkeln, wenn nicht mehr positioniert wird (Countdown, Messung)
+  const dim = guided.phase === 'countdown' || guided.phase === 'measuring';
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -121,7 +114,27 @@ export function CalibrationWizard({ motion, onSave, onClose }: Props) {
     return () => window.removeEventListener('keydown', onKey);
   }, [onClose]);
 
+  const testDirection = async () => {
+    setMessage('');
+    const result = await direction.run();
+    if (!result.ok) {
+      if (result.reason === 'not_upright') setMessage('Bitte das iPhone hochkant halten, Bildschirm zu dir, und erneut tippen.');
+      if (result.reason === 'timeout') setMessage(`Keine Kippung erkannt. Oberkante deutlich (mehr als ${DIRECTION_THRESHOLD_DEG}°) nach rechts kippen.`);
+      return;
+    }
+    // Kippung nach links ist fast immer ein Bedienfehler: erst bei zweimal hintereinander übernehmen
+    if (result.pitchSign === -1 && !leftOnce) {
+      setLeftOnce(true);
+      setMessage('Das sah nach einer Kippung nach links aus. Bitte noch einmal tippen und nach rechts kippen.');
+      return;
+    }
+    setLeftOnce(false);
+    setReadings({ ...readings, base: result.baselineDeg, gravitySign: result.gravitySign, pitchSign: result.pitchSign });
+    setIndex((i) => i + 1);
+  };
+
   const measure = async () => {
+    if (step.id === 'direction') return testDirection();
     setMessage('');
     const result = await guided.run(guidedStepFor(step.id, readings.gravitySign ?? null));
     if (!result.ok) {
@@ -131,19 +144,6 @@ export function CalibrationWizard({ motion, onSave, onClose }: Props) {
     const mean = result.summary.meanDeg;
     const next: Readings = { ...readings, maxStd: Math.max(readings.maxStd, result.summary.stdDeg) };
     switch (step.id) {
-      case 'direction_base':
-        next.base = mean;
-        if (result.mainSign !== 0) next.gravitySign = result.mainSign;
-        break;
-      case 'direction_tilt': {
-        const sign = readings.base === undefined ? null : pitchSignFromDirectionTest(readings.base, mean);
-        if (sign === null) {
-          setMessage('Die Kippung war zu gering. Oberkante deutlicher nach rechts kippen und erneut.');
-          return;
-        }
-        next.pitchSign = sign;
-        break;
-      }
       case 'edge_a':
         next.edgeA = mean;
         break;
@@ -194,6 +194,9 @@ export function CalibrationWizard({ motion, onSave, onClose }: Props) {
   } else if (done) {
     buttonLabel = 'Kalibrierung speichern';
     onButton = save;
+  } else if (direction.watching) {
+    buttonLabel = 'Abbrechen';
+    onButton = direction.cancel;
   } else if (guided.phase === 'placing' || guided.phase === 'countdown') {
     buttonLabel = 'Abbrechen';
     onButton = guided.cancel;
@@ -205,8 +208,9 @@ export function CalibrationWizard({ motion, onSave, onClose }: Props) {
     onButton = () => void measure();
   }
 
-  const status =
-    guided.phase === 'placing'
+  const status = direction.watching
+    ? `Jetzt nach rechts kippen … ${Math.abs(direction.tiltDeg).toFixed(0)}° von ${DIRECTION_THRESHOLD_DEG}°`
+    : guided.phase === 'placing'
       ? 'Bring das Gerät in die gezeigte Lage und halte es ruhig …'
       : guided.phase === 'countdown'
         ? 'Ruhig halten …'
@@ -272,7 +276,7 @@ export function CalibrationWizard({ motion, onSave, onClose }: Props) {
             </>
           ) : (
             <>
-              <div className={`illustration${busy ? ' illustration-busy' : ''}`}>
+              <div className={`illustration${dim ? ' illustration-busy' : ''}`}>
                 <Illustration />
                 {guided.phase === 'countdown' && (
                   <div className="countdown" aria-live="assertive">
