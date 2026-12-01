@@ -41,7 +41,8 @@ function isCalibration(v: unknown): v is DeviceCalibration {
     v.schemaVersion === 1 &&
     typeof v.id === 'string' &&
     (v.pitchSign === 1 || v.pitchSign === -1) &&
-    typeof v.uprightOffsetDeg === 'number'
+    typeof v.edgeOffsetDeg === 'number' &&
+    Number.isFinite(v.edgeOffsetDeg)
   );
 }
 
