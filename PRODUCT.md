@@ -2,9 +2,8 @@
 
 <!-- impeccable:product-schema 1 -->
 
-> Erstellt am 2026-12-01 aus CLAUDE.md, Repository und Gesprächsverlauf. Die Interviewfragen zu
-> Hauptnutzer, Messsituation und Tonalität blieben unbeantwortet; diese Angaben sind als
-> **abgeleitet** markiert und bei Gelegenheit zu bestätigen.
+> Erstellt am 2026-12-01 aus CLAUDE.md, Repository und Gesprächsverlauf. Hauptnutzer, Messsituation
+> und Tonalität vom Auftraggeber am 2026-12-01 bestätigt.
 
 ## Platform
 
@@ -15,11 +14,12 @@ PWA für iOS Safari, installierte iOS-PWA und Android Chrome. Eine eigenständig
 
 ## Users
 
-- **Aktuell (abgeleitet):** Der Auftraggeber selbst als erster Nutzer und Tester am eigenen Fahrzeug
-  (Audi S4 B9 Avant, 20 × 9 ET28). Phase 0, technischer Prototyp.
-- **Zielgruppe laut Briefing:** Tuning- und Motorsport-Enthusiasten, Fahrer tiefergelegter Fahrzeuge,
-  Felgenkäufer und Werkstätten. Typische Fragen: Wie viel Platz habe ich außen? Welche ET passt?
+- **Primär (bestätigt):** die Tuning-Community, öffentlich: Enthusiasten, Fahrer tiefergelegter
+  Fahrzeuge, Felgenkäufer. Typische Fragen: Wie viel Platz habe ich außen? Welche ET passt?
   Wie viel Sturz bräuchte ich?
+- **Erster Tester:** der Auftraggeber am eigenen Fahrzeug (Audi S4 B9 Avant, 20 × 9 ET28).
+  Phase 0, technischer Prototyp.
+- **Später möglich:** Werkstätten; nicht primär.
 
 ## Product Purpose
 
@@ -38,10 +38,11 @@ eine optisch überzeugende, aber falsche Millimeterangabe.“
 ## Operating Context
 
 - Gemessen wird am stehenden Fahrzeug, Räder geradeaus, auf möglichst ebenem Boden.
-- **Abgeleitet:** häufig allein; eine Hand hält das Lineal an der Felge, die andere das iPhone.
+- Gemessen wird **allein**: eine Hand hält das Lineal an der Felge, die andere das iPhone (bestätigt).
   Der Bildschirm zeigt bei einigen Schritten nach unten oder vom Nutzer weg; Töne und Blitz
   ersetzen dann den Blick auf den Bildschirm.
-- **Abgeleitet:** Garage oder draußen; wechselndes Licht.
+- **Garage oder Halle und draußen** (bestätigt): Kunstlicht ebenso wie Sonne und Blendung,
+  draußen ggf. Kälte oder Nässe.
 - Werkzeug: gerades Lineal (Felge, Boden), Türrahmen und Tisch für die Kalibrierung.
 
 ## Capabilities and Constraints
@@ -55,6 +56,8 @@ eine optisch überzeugende, aber falsche Millimeterangabe.“
 - Genauigkeit des Smartphone-Sensors ist nicht validiert. Referenz: Messschieber und Neigungsmesser;
   keine Achsvermessung verfügbar.
 - Hosting: Cloudflare Worker (statische Assets); Domain `lichtblau.vip`, Subdomain noch nicht freigegeben.
+- Offen vor einem öffentlichen Start für die Community: Markenprüfung, Impressum und
+  Datenschutzerklärung (nicht erstellt; keine Rechtsberatung durch die App-Entwicklung).
 
 ## Brand Commitments
 
@@ -63,8 +66,7 @@ eine optisch überzeugende, aber falsche Millimeterangabe.“
   (Hintergrund `#0c0e14`, Grün `#41f289`).
 - Anleitungsgrafiken geliefert (`assets/calibration/`, `assets/boden/`, `assets/sturz/`).
 - Sprache Deutsch, Englisch später.
-- **Abgeleitet:** Ansprache per Du, sachlich-technisch, kurz, ehrlich über Grenzen (bisheriger Stil,
-  ohne Widerspruch geblieben).
+- Ansprache per **Du, sachlich-technisch**: kurz, präzise, ehrlich über Grenzen (bestätigt).
 
 ## Evidence on Hand
 
@@ -83,5 +85,6 @@ eine optisch überzeugende, aber falsche Millimeterangabe.“
 
 - Farbe nie als einziges Statusmerkmal (Briefing).
 - Große Tippflächen; Bedienung mit einer Hand.
+- Lesbar bei Sonne und Blendung (draußen) wie bei Kunstlicht: ausreichender Kontrast ist Pflicht.
 - Bei „Bewegung reduzieren“ statische Grafiken statt Animationen.
 - Rückmeldung über Ton und Blitz, wenn der Bildschirm nicht sichtbar ist.
