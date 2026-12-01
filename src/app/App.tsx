@@ -1,36 +1,58 @@
-import { useState } from 'react';
-import { CameraSpike } from '../features/camera/CameraSpike';
-import { InclinometerScreen } from '../features/inclinometer/InclinometerScreen';
+import { useEffect } from 'react';
+import { TabBar } from '../components/TabBar';
+import { torchSignal } from '../features/inclinometer/torch';
+import { AppStateProvider } from './AppState';
+import { routeHref, tabOf, useRoute, type Route } from './router';
+import { CalibrationScreen } from './screens/CalibrationScreen';
+import { CameraScreen } from './screens/CameraScreen';
+import { HistoryScreen } from './screens/HistoryScreen';
+import { HomeScreen } from './screens/HomeScreen';
+import { MeasureScreen } from './screens/MeasureScreen';
+import { MoreScreen } from './screens/MoreScreen';
+import { WheelScreen } from './screens/WheelScreen';
 
-type Tab = 'inclinometer' | 'camera';
+function Screen({ route }: { route: Route }) {
+  switch (route.name) {
+    case 'home':
+      return <HomeScreen />;
+    case 'measure':
+      return <MeasureScreen />;
+    case 'wheel':
+      return <WheelScreen key={route.position} position={route.position} />;
+    case 'history':
+      return <HistoryScreen />;
+    case 'calibration':
+      return <CalibrationScreen />;
+    case 'more':
+      return <MoreScreen />;
+    case 'camera':
+      return <CameraScreen />;
+  }
+}
 
-/**
- * Phase-0-Shell. Bewusst ohne Scan-Messergebnisse oder Demodaten, solange die
- * Messbarkeit nicht nachgewiesen ist (CLAUDE.md, Abschnitt 1).
- */
+/** App-Hülle: Kopfzeile, aktuelle Seite, untere Navigation. */
 export function App() {
-  const [tab, setTab] = useState<Tab>('inclinometer');
+  const route = useRoute();
+
+  // Die Kamera für den Blitz nur dort offen halten, wo gemessen wird.
+  useEffect(() => {
+    if (route.name !== 'wheel' && route.name !== 'calibration') torchSignal.stop();
+  }, [route.name]);
+
   return (
-    <main className="app">
-      <header>
-        <h1>
-          <img src="/icons/icon-192.png" alt="" width={36} height={36} className="logo" />
+    <AppStateProvider>
+      <header className="app-header">
+        <a href={routeHref({ name: 'home' })} className="app-brand">
+          <img src="/icons/icon-192.png" alt="" width={28} height={28} />
           <span>
             Fitment<span className="accent">Scan</span>
           </span>
-        </h1>
-        <p className="tagline">Scan. Calculate. Fit.</p>
-        <p className="status">Phase 0 – technischer Spike. Keine Funktion ist bisher gegen eine Referenz validiert.</p>
+        </a>
       </header>
-      <nav className="tabs" aria-label="Bereiche">
-        <button type="button" aria-pressed={tab === 'inclinometer'} onClick={() => setTab('inclinometer')}>
-          Sturz (Neigungssensor)
-        </button>
-        <button type="button" aria-pressed={tab === 'camera'} onClick={() => setTab('camera')}>
-          Kamera-Spike
-        </button>
-      </nav>
-      {tab === 'inclinometer' ? <InclinometerScreen /> : <CameraSpike />}
-    </main>
+      <main className="app-main">
+        <Screen route={route} />
+      </main>
+      <TabBar active={tabOf(route)} />
+    </AppStateProvider>
   );
 }

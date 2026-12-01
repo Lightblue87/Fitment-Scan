@@ -38,6 +38,26 @@ Camera Engine -> Quality Gate -> Detection Engine
 | Storage (IndexedDB) | Noch nicht implementiert. |
 | Simulation / 3D-Ansicht | Noch nicht implementiert. |
 
+## App-Struktur (Oberfläche)
+
+Seit 2026-12-01 gegliedert in Seiten mit unterer Navigationsleiste. Hash-Routing (`src/app/router.ts`)
+ohne zusätzliche Bibliothek: funktioniert auf statischem Hosting und offline, Zurück-Knopf und Direktlinks
+funktionieren.
+
+| Route | Seite | Inhalt |
+|---|---|---|
+| `#/` | Start | Bereitschafts-Checkliste (Sensor, Kalibrierung, Standort), letzte Messungen je Rad |
+| `#/messen` | Messen | Standort, Radauswahl als Draufsicht |
+| `#/messen/FL` usw. | Rad | Geführter Ablauf: 1 Boden → 2 Sturz → 3 Ergebnis |
+| `#/verlauf` | Verlauf | Messungen nach Standort gruppiert, Details, Löschen |
+| `#/mehr` | Mehr | Kalibrierung, Signale (Blitz), Sensor-Diagnose, Hinweise, Kamera-Test |
+| `#/kalibrierung` | Kalibrierung | Status, Voraussetzungen, geführter Kalibrier-Dialog |
+| `#/kamera` | Kamera-Test | Entwicklungsansicht |
+
+Gemeinsamer Zustand (`src/app/AppState.tsx`): Bewegungssensor, Kalibrierung, Standort, Messungen.
+Er liegt über allen Seiten, damit der Sensor beim Seitenwechsel aktiv bleibt. Die Kamera für das
+Blitz-Signal wird nur auf Mess- und Kalibrierseiten offen gehalten.
+
 ## Verzeichnisse
 
 Siehe `README.md`. Leere Module wurden bewusst nicht angelegt (CLAUDE.md, Abschnitt 10).
