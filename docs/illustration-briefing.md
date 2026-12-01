@@ -11,6 +11,22 @@ Das Briefing bleibt als Vorlage für künftige Grafiken bestehen.
 
 ---
 
+## 0. Nächste Version: Grafiken ohne eigenen Rahmen (Stand 2026-12-01)
+
+Die App zeigt Schritt, Titel und Anweisung bereits selbst an. In den bisherigen Grafiken stehen diese
+Inhalte noch einmal (Kopfzeile „FITMENTSCAN / SENSOR“, Badge, Titel, Untertitel, „Ruhig halten“,
+Fußzeile mit Anweisung, eigener Kartenrahmen). Für die nächste Version bitte **„saubere“ Varianten**
+anfordern, mit diesem Zusatz zum Master-Prompt:
+
+> **Saubere Variante:** Nur die Illustration, ohne Kartenrahmen, ohne Kopfzeile, ohne Badge, ohne Titel,
+> Untertitel, Statuspunkt und ohne Fußzeile. Transparenter Hintergrund. Format 3:2 (720 × 480),
+> Objekt mittig und möglichst groß. Erlaubt bleiben nur Beschriftungen direkt an Bauteilen
+> (z. B. „Felgenhorn“, „Türrahmen“, „Kontaktkante“, Pfeil „zum Fahrzeug“) und Winkelangaben.
+> Gleiche Geometrie, Farben und Dateinamen wie bisher, mit dem Zusatz `-clean`
+> (z. B. `s1-sturz-a-clean.svg`).
+
+Bis dahin zeigt die App die bisherigen Grafiken ohne zusätzlichen Rahmen.
+
 ## 1. Master-Prompt (einmal zu Beginn senden)
 
 > Du erstellst technische Anleitungsgrafiken für die App **FitmentScan** (Sturzmessung mit dem

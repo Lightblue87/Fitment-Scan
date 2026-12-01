@@ -49,10 +49,18 @@ funktionieren.
 | `#/` | Start | Bereitschafts-Checkliste (Sensor, Kalibrierung, Standort), letzte Messungen je Rad |
 | `#/messen` | Messen | Standort, Radauswahl als Draufsicht |
 | `#/messen/FL` usw. | Rad | Geführter Ablauf: 1 Boden → 2 Sturz → 3 Ergebnis |
+| `#/zusammenfassung` | Zusammenfassung | Alle vier Räder am Standort, Unterschied links/rechts je Achse |
 | `#/verlauf` | Verlauf | Messungen nach Standort gruppiert, Details, Löschen |
 | `#/mehr` | Mehr | Kalibrierung, Signale (Blitz), Sensor-Diagnose, Hinweise, Kamera-Test |
 | `#/kalibrierung` | Kalibrierung | Status, Voraussetzungen, geführter Kalibrier-Dialog |
 | `#/kamera` | Kamera-Test | Entwicklungsansicht |
+
+**Fokusmodus:** Auf der Radseite ist die Navigationsleiste ausgeblendet; die jeweilige Hauptaktion sitzt in
+einer festen Leiste am unteren Rand (`src/components/ActionDock.tsx`), immer an derselben Stelle. Nach dem
+Speichern führt „Weiter: …“ zum nächsten ungemessenen Rad (Reihenfolge vorne links → vorne rechts →
+hinten rechts → hinten links), nach vier Rädern zur Zusammenfassung.
+
+Produktkontext für Designarbeit: `PRODUCT.md`.
 
 Gemeinsamer Zustand (`src/app/AppState.tsx`): Bewegungssensor, Kalibrierung, Standort, Messungen.
 Er liegt über allen Seiten, damit der Sensor beim Seitenwechsel aktiv bleibt. Die Kamera für das

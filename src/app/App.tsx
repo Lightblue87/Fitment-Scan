@@ -9,6 +9,7 @@ import { HistoryScreen } from './screens/HistoryScreen';
 import { HomeScreen } from './screens/HomeScreen';
 import { MeasureScreen } from './screens/MeasureScreen';
 import { MoreScreen } from './screens/MoreScreen';
+import { SummaryScreen } from './screens/SummaryScreen';
 import { WheelScreen } from './screens/WheelScreen';
 
 function Screen({ route }: { route: Route }) {
@@ -21,6 +22,8 @@ function Screen({ route }: { route: Route }) {
       return <WheelScreen key={route.position} position={route.position} />;
     case 'history':
       return <HistoryScreen />;
+    case 'summary':
+      return <SummaryScreen />;
     case 'calibration':
       return <CalibrationScreen />;
     case 'more':
@@ -33,6 +36,7 @@ function Screen({ route }: { route: Route }) {
 /** App-Hülle: Kopfzeile, aktuelle Seite, untere Navigation. */
 export function App() {
   const route = useRoute();
+  const focusMode = route.name === 'wheel';
 
   // Die Kamera für den Blitz nur dort offen halten, wo gemessen wird.
   useEffect(() => {
@@ -49,10 +53,11 @@ export function App() {
           </span>
         </a>
       </header>
-      <main className="app-main">
+      <main className={`app-main${focusMode ? ' is-focus' : ''}`}>
         <Screen route={route} />
       </main>
-      <TabBar active={tabOf(route)} />
+      {/* Fokusmodus: während der geführten Messung keine Navigationsleiste, Aktionen sitzen unten */}
+      {!focusMode && <TabBar active={tabOf(route)} />}
     </AppStateProvider>
   );
 }

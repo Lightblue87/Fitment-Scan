@@ -5,7 +5,7 @@ import { SENSOR_STATE_TEXT } from '../../components/SensorGate';
 import { WHEEL_POSITIONS } from '../../domain/measurement/types';
 import { useAppState } from '../AppState';
 import { routeHref } from '../router';
-import { formatDate, formatDeg, groundCount, latestRecordFor } from '../summary';
+import { formatDate, formatDeg, groundCount, latestRecordFor, recordAt } from '../summary';
 
 function ChecklistItem({
   ok,
@@ -86,7 +86,7 @@ export function HomeScreen() {
         </ul>
       </section>
 
-      <section className="card">
+      <section className="flow-section">
         <div className="card-header">
           <h2>Letzte Messungen</h2>
           {records.length > 0 && <a href={routeHref({ name: 'history' })}>Alle ansehen</a>}
@@ -98,7 +98,12 @@ export function HomeScreen() {
             compact
             tiles={WHEEL_POSITIONS.map((position) => {
               const r = latestRecordFor(records, position, environment?.id ?? null);
-              return { position, value: r ? formatDeg(r.measurement.value) : '–' };
+              return {
+                position,
+                done: recordAt(records, position, environment?.id ?? null) !== null,
+                href: routeHref({ name: 'wheel', position }),
+                value: r ? formatDeg(r.measurement.value) : 'offen',
+              };
             })}
           />
         )}

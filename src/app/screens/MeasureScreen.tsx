@@ -3,7 +3,7 @@ import { WheelGrid } from '../../components/WheelGrid';
 import { WHEEL_POSITIONS } from '../../domain/measurement/types';
 import { useAppState } from '../AppState';
 import { routeHref } from '../router';
-import { formatDeg, groundCount, latestRecordFor } from '../summary';
+import { formatDeg, groundCount, recordAt } from '../summary';
 
 function LocationCard() {
   const { environment, renameEnvironment, resetEnvironment } = useAppState();
@@ -70,6 +70,7 @@ function LocationCard() {
 
 export function MeasureScreen() {
   const { calibration, environment, records } = useAppState();
+  const measuredCount = WHEEL_POSITIONS.filter((p) => recordAt(records, p, environment?.id ?? null) !== null).length;
 
   return (
     <>
@@ -94,21 +95,27 @@ export function MeasureScreen() {
 
       <LocationCard key={environment?.id ?? 'none'} />
 
-      <section className="card">
+      <section className="flow-section">
         <h2>Rad wählen</h2>
         <p className="hint">Räder geradeaus, Fahrzeug unbewegt auf möglichst ebenem Boden, normale Beladung.</p>
         <WheelGrid
           tiles={WHEEL_POSITIONS.map((position) => {
-            const r = latestRecordFor(records, position, environment?.id ?? null);
+            const r = recordAt(records, position, environment?.id ?? null);
             const ground = environment?.groundRiseTowardVehicleDeg[position];
             return {
               position,
+              done: r !== null,
               href: routeHref({ name: 'wheel', position }),
-              value: r ? formatDeg(r.measurement.value) : 'messen',
+              value: r ? formatDeg(r.measurement.value) : 'offen',
               detail: ground === undefined ? 'Boden fehlt' : `Boden ${formatDeg(ground)}`,
             };
           })}
         />
+        {measuredCount > 0 && (
+          <a href={routeHref({ name: 'summary' })} className="button secondary full-width">
+            Zusammenfassung ({measuredCount} von 4)
+          </a>
+        )}
       </section>
     </>
   );

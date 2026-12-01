@@ -56,3 +56,56 @@ export function formatDeg(value: number | null | undefined, digits = 2): string 
 export function formatDate(iso: string): string {
   return new Date(iso).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' });
 }
+
+/**
+ * Laufreihenfolge um das Fahrzeug: vorne links → vorne rechts → hinten rechts → hinten links.
+ * So geht man einmal im Kreis und muss nicht quer über die Fahrzeugmitte.
+ */
+export const WALK_ORDER: readonly WheelPosition[] = ['FL', 'FR', 'RR', 'RL'];
+
+/** Neueste Messung dieses Rads genau am angegebenen Standort (ohne Rückfall auf andere Standorte) */
+export function recordAt(
+  records: readonly CamberRecord[],
+  position: WheelPosition,
+  environmentId: string | null,
+): CamberRecord | null {
+  if (environmentId === null) return null;
+  const here = records
+    .filter((r) => r.wheelPosition === position && r.environmentId === environmentId)
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  return here[0] ?? null;
+}
+
+/** Nächstes noch nicht gemessenes Rad in Laufreihenfolge nach `current`; null, wenn alle gemessen sind */
+export function nextUnmeasured(
+  records: readonly CamberRecord[],
+  current: WheelPosition,
+  environmentId: string | null,
+): WheelPosition | null {
+  const start = WALK_ORDER.indexOf(current);
+  for (let i = 1; i <= WALK_ORDER.length; i++) {
+    const candidate = WALK_ORDER[(start + i) % WALK_ORDER.length];
+    if (candidate !== undefined && recordAt(records, candidate, environmentId) === null) return candidate;
+  }
+  return null;
+}
+
+export interface AxleSummary {
+  axle: 'front' | 'rear';
+  left: CamberRecord | null;
+  right: CamberRecord | null;
+  /** Sturz links minus rechts; null, wenn eine Seite fehlt */
+  differenceDeg: number | null;
+}
+
+/** Links/rechts je Achse am Standort vergleichen */
+export function axleSummaries(records: readonly CamberRecord[], environmentId: string | null): AxleSummary[] {
+  const pair = (axle: AxleSummary['axle'], l: WheelPosition, r: WheelPosition): AxleSummary => {
+    const left = recordAt(records, l, environmentId);
+    const right = recordAt(records, r, environmentId);
+    const lv = left?.measurement.value ?? null;
+    const rv = right?.measurement.value ?? null;
+    return { axle, left, right, differenceDeg: lv !== null && rv !== null ? lv - rv : null };
+  };
+  return [pair('front', 'FL', 'FR'), pair('rear', 'RL', 'RR')];
+}

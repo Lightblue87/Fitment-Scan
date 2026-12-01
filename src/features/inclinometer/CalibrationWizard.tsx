@@ -13,6 +13,7 @@ import {
   FlatAIllustration,
   FlatBIllustration,
 } from './illustrations';
+import { ArrowLeftIcon, CloseIcon } from '../../components/Icons';
 import { TorchToggle } from './TorchToggle';
 import type { DeviceMotion } from './useDeviceMotion';
 import { describeGuidedFailure, useGuidedCapture, type GuidedStep } from './useGuidedCapture';
@@ -229,11 +230,11 @@ export function CalibrationWizard({ motion, onSave, onClose }: Props) {
               setIndex((i) => i - 1);
             }}
           >
-            ←
+            <ArrowLeftIcon />
           </button>
           <span>{done ? 'Kalibrierung abgeschlossen' : `Kalibrierung · Schritt ${index + 1} von ${STEPS.length}`}</span>
           <button type="button" className="icon-button" aria-label="Kalibrierung schließen" onClick={onClose}>
-            ✕
+            <CloseIcon />
           </button>
         </header>
         <div className="progress" aria-hidden="true">

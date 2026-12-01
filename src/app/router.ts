@@ -10,6 +10,7 @@ export type Route =
   | { name: 'measure' }
   | { name: 'wheel'; position: WheelPosition }
   | { name: 'history' }
+  | { name: 'summary' }
   | { name: 'calibration' }
   | { name: 'more' }
   | { name: 'camera' };
@@ -30,6 +31,8 @@ export function parseRoute(hash: string): Route {
         : { name: 'measure' };
     case 'verlauf':
       return { name: 'history' };
+    case 'zusammenfassung':
+      return { name: 'summary' };
     case 'kalibrierung':
       return { name: 'calibration' };
     case 'mehr':
@@ -51,6 +54,8 @@ export function routeHref(route: Route): string {
       return `#/messen/${route.position}`;
     case 'history':
       return '#/verlauf';
+    case 'summary':
+      return '#/zusammenfassung';
     case 'calibration':
       return '#/kalibrierung';
     case 'more':
@@ -67,6 +72,7 @@ export function tabOf(route: Route): TabName {
       return 'home';
     case 'measure':
     case 'wheel':
+    case 'summary':
       return 'measure';
     case 'history':
       return 'history';

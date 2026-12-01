@@ -1,4 +1,5 @@
-import { useState, type ComponentType } from 'react';
+import { useState, type ComponentType, type ReactNode } from 'react';
+import { ActionDock } from '../../components/ActionDock';
 import {
   reversal,
   type Posture,
@@ -27,6 +28,8 @@ interface Props {
   /** Anleitungsgrafiken für Lage A und B */
   firstIllustration?: ComponentType | undefined;
   secondIllustration?: ComponentType | undefined;
+  /** Zusätzliche Aktion in der Leiste über dem Messknopf, z. B. „Weiter zum Ergebnis“ */
+  dockExtra?: ReactNode;
 }
 
 /**
@@ -44,6 +47,7 @@ export function ReversalStep({
   disabled,
   firstIllustration: FirstIllustration,
   secondIllustration: SecondIllustration,
+  dockExtra,
 }: Props) {
   const guided = useGuidedCapture(motion);
   const [first, setFirst] = useState<SampleSummary | null>(null);
@@ -81,37 +85,24 @@ export function ReversalStep({
   const status =
     guided.phase === 'placing'
       ? 'Gerät in die Lage bringen und ruhig halten …'
-      : guided.phase === 'countdown'
-        ? ''
-        : guided.phase === 'measuring'
-          ? 'Messung läuft – nicht bewegen.'
-          : '';
+      : guided.phase === 'measuring'
+        ? 'Messung läuft – nicht bewegen.'
+        : '';
+  const Illustration = isFirst ? FirstIllustration : SecondIllustration;
 
   return (
     <div className="step">
-      {(isFirst ? FirstIllustration : SecondIllustration) && (
+      {Illustration && (
         <div className={`illustration${busy ? ' illustration-busy' : ''}`}>
-          {isFirst && FirstIllustration && <FirstIllustration />}
-          {!isFirst && SecondIllustration && <SecondIllustration />}
+          <Illustration />
         </div>
       )}
       <p className="step-instruction">
         <strong>{isFirst ? 'Lage A' : 'Lage B'}:</strong> {isFirst ? firstInstruction : secondInstruction}
       </p>
-      <button
-        type="button"
-        className="primary-action"
-        onClick={busy ? (guided.phase === 'measuring' ? undefined : guided.cancel) : () => void run()}
-        disabled={disabled || motion.state !== 'active' || guided.phase === 'measuring'}
-      >
-        {label}
-      </button>
-      <p className="status-line" aria-live="polite">
-        {guided.phase === 'countdown' ? <span className="countdown-inline">{guided.count}</span> : status}
-      </p>
       {first && !busy && (
         <p className="hint">
-          Lage A: {first.meanDeg.toFixed(2)}° (Streuung {first.stdDeg.toFixed(2)}°){' '}
+          Lage A gemessen ({first.meanDeg.toFixed(2)}°, Streuung {first.stdDeg.toFixed(2)}°).{' '}
           <button
             type="button"
             className="link-button"
@@ -120,7 +111,7 @@ export function ReversalStep({
               setMessage('');
             }}
           >
-            Neu beginnen
+            Lage A wiederholen
           </button>
         </p>
       )}
@@ -129,6 +120,21 @@ export function ReversalStep({
           {message}
         </p>
       )}
+
+      <ActionDock>
+        {dockExtra && !busy && <div className="action-dock-extra">{dockExtra}</div>}
+        <p className="status-line" aria-live="polite">
+          {guided.phase === 'countdown' ? <span className="countdown-inline">{guided.count}</span> : status}
+        </p>
+        <button
+          type="button"
+          className="primary-action"
+          onClick={busy ? (guided.phase === 'measuring' ? undefined : guided.cancel) : () => void run()}
+          disabled={disabled || motion.state !== 'active' || guided.phase === 'measuring'}
+        >
+          {label}
+        </button>
+      </ActionDock>
     </div>
   );
 }

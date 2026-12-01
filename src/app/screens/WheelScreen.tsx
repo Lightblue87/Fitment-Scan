@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
+import { ActionDock } from '../../components/ActionDock';
 import { BackLink } from '../../components/BackLink';
 import { CheckIcon } from '../../components/Icons';
 import { SensorGate } from '../../components/SensorGate';
@@ -22,7 +23,7 @@ import { TorchToggle } from '../../features/inclinometer/TorchToggle';
 import { newId } from '../../storage/inclinometerStore';
 import { useAppState } from '../AppState';
 import { routeHref } from '../router';
-import { STATUS_LABELS, formatDeg } from '../summary';
+import { STATUS_LABELS, formatDeg, nextUnmeasured } from '../summary';
 
 type Step = 'ground' | 'camber' | 'result';
 
@@ -40,8 +41,9 @@ interface Repetition {
   offsetDeviationDeg: number | null;
 }
 
-function capitalize(s: string): string {
-  return s.charAt(0).toUpperCase() + s.slice(1);
+export function wheelName(position: WheelPosition): string {
+  const label = WHEEL_POSITION_LABELS[position];
+  return label.charAt(0).toUpperCase() + label.slice(1);
 }
 
 function Stepper({ current }: { current: Step }) {
@@ -62,6 +64,19 @@ function Stepper({ current }: { current: Step }) {
   );
 }
 
+/** Ausführliche Anleitung und Signale: bei Bedarf aufklappbar, sonst aus dem Weg. */
+function Guide({ children }: { children: ReactNode }) {
+  return (
+    <details className="help">
+      <summary>Anleitung und Signale</summary>
+      <div className="help-body">
+        {children}
+        <TorchToggle />
+      </div>
+    </details>
+  );
+}
+
 function GroundStep({
   position,
   calibration,
@@ -77,30 +92,32 @@ function GroundStep({
 
   if (!remeasure && existing !== undefined) {
     return (
-      <section className="card">
+      <section className="flow-section">
         <h2>Bodenneigung</h2>
         <p>
-          Für dieses Rad schon gemessen: <strong>{formatDeg(existing)}</strong> ({environment?.label}).
+          Schon gemessen: <strong className="value">{formatDeg(existing)}</strong> ({environment?.label})
         </p>
-        <div className="button-stack">
+        <button type="button" className="link-button" onClick={() => setRemeasure(true)}>
+          Boden neu messen
+        </button>
+        <ActionDock>
           <button type="button" className="primary-action" onClick={onNext}>
             Weiter zum Sturz
           </button>
-          <button type="button" className="secondary" onClick={() => setRemeasure(true)}>
-            Boden neu messen
-          </button>
-        </div>
+        </ActionDock>
       </section>
     );
   }
 
   return (
-    <section className="card">
-      <h2>Bodenneigung messen</h2>
-      <p className="hint">
-        Langes, gerades Lineal (ab ca. 1 m) quer zum Fahrzeug direkt neben den Reifen legen. So wird ein schiefer
-        Boden aus dem Sturz herausgerechnet.
-      </p>
+    <section className="flow-section">
+      <h2>Bodenneigung</h2>
+      <Guide>
+        <p>
+          Ein langes, gerades Lineal (ab ca. 1 m) quer zum Fahrzeug direkt neben den Reifen legen. So wird ein
+          schiefer Boden aus dem Sturz herausgerechnet. Gilt nur, solange das Fahrzeug hier steht.
+        </p>
+      </Guide>
       <SensorGate>
         <ReversalStep
           motion={motion}
@@ -109,8 +126,8 @@ function GroundStep({
           gravitySign={calibration.gravitySign ?? null}
           firstIllustration={GroundAIllustration}
           secondIllustration={GroundBIllustration}
-          firstInstruction="Gerät mit dem Bildschirm nach unten auf das Lineal legen, Oberkante zeigt zum Fahrzeug."
-          secondInstruction="Auf derselben Stelle um 180° drehen: Oberkante zeigt vom Fahrzeug weg."
+          firstInstruction="Display nach unten aufs Lineal, Oberkante zum Fahrzeug."
+          secondInstruction="Auf derselben Stelle um 180° drehen, Oberkante vom Fahrzeug weg."
           onDone={(c) => {
             saveGround(position, c.result.angleDeg);
             onNext();
@@ -142,15 +159,10 @@ function CamberStep({
   const { motion } = useAppState();
 
   return (
-    <section className="card">
-      <h2>Sturz messen</h2>
-      <p className="hint">
-        Gerades Lineal senkrecht an oberes und unteres Felgenhorn legen, nicht an die Reifenflanke. Das Gerät liegt mit
-        einer Längskante am Lineal, der Bildschirm zeigt entlang des Fahrzeugs. Ohne Hülle, Tasten nicht am Lineal.
-      </p>
-
+    <section className="flow-section">
+      <h2>Sturz</h2>
       <fieldset className="segmented">
-        <legend>Kante am Lineal (Bildschirm zu dir)</legend>
+        <legend>Kante am Lineal</legend>
         {(['right', 'left'] as const).map((value) => (
           <label key={value} className={edge === value ? 'is-selected' : ''}>
             <input
@@ -167,15 +179,18 @@ function CamberStep({
           </label>
         ))}
       </fieldset>
-      <details className="help">
-        <summary>Wo stehe ich, damit die rechte Kante anliegt?</summary>
+      <Guide>
+        <p>
+          Gerades Lineal senkrecht an oberes und unteres Felgenhorn legen, nicht an die Reifenflanke. Räder geradeaus,
+          Fahrzeug unbewegt. Das iPhone liegt ohne Hülle mit einer Längskante am Lineal, der Bildschirm zeigt entlang des
+          Fahrzeugs; Tasten berühren das Lineal nicht.
+        </p>
+        <p>So stehst du, damit die rechte Kante anliegt:</p>
         <div className="illustration">
           <StandingPositionIllustration />
         </div>
-      </details>
-      {edge === 'left' && (
-        <p className="hint">Die Grafiken zeigen die rechte Kante. Bei der linken Kante alles seitenverkehrt.</p>
-      )}
+        {edge === 'left' && <p>Bei der linken Kante gelten die Grafiken seitenverkehrt.</p>}
+      </Guide>
 
       <SensorGate>
         <ReversalStep
@@ -185,8 +200,15 @@ function CamberStep({
           gravitySign={calibration.gravitySign ?? null}
           firstIllustration={edge === 'right' ? CamberAIllustration : undefined}
           secondIllustration={edge === 'right' ? CamberBIllustration : undefined}
-          firstInstruction="Gewählte Längskante ans Lineal, Oberkante oben."
-          secondInstruction="Um 180° drehen: dieselbe Längskante bleibt am Lineal, Oberkante zeigt nach unten."
+          firstInstruction="Kante ans Lineal an der Felge, Oberkante oben."
+          secondInstruction="Um 180° drehen: gleiche Kante am Lineal, Oberkante unten."
+          dockExtra={
+            reps.length > 0 && (
+              <button type="button" className="dock-secondary" onClick={onNext}>
+                Weiter zum Ergebnis ({reps.length} von {RECOMMENDED_REPETITIONS})
+              </button>
+            )
+          }
           onDone={(c) => {
             const deviation = edge === 'right' ? c.result.offsetDeg - calibration.edgeOffsetDeg : null;
             setReps((r) => [
@@ -199,35 +221,27 @@ function CamberStep({
 
       <div className="repetitions">
         <h3>
-          Wiederholungen: {reps.length} von {RECOMMENDED_REPETITIONS} empfohlen
+          Wiederholungen {reps.length} von {RECOMMENDED_REPETITIONS}
         </h3>
         {reps.length === 0 ? (
           <p className="hint">Nach jeder Messung das Lineal neu anlegen.</p>
         ) : (
-          <ol>
-            {reps.map((r, i) => (
-              <li key={i}>
-                Neigung nach innen {formatDeg(r.inwardDeg)}
-                {r.offsetDeviationDeg !== null && Math.abs(r.offsetDeviationDeg) > DEFAULT_MAX_OFFSET_DEVIATION_DEG && (
-                  <span className="error">
-                    {' '}
-                    – Versatz weicht um {formatDeg(r.offsetDeviationDeg)} von der Kalibrierung ab: Anlage prüfen.
-                  </span>
-                )}
-              </li>
-            ))}
-          </ol>
-        )}
-        <div className="button-row">
-          <button type="button" onClick={onNext} disabled={reps.length === 0}>
-            Weiter zum Ergebnis
-          </button>
-          {reps.length > 0 && (
-            <button type="button" className="secondary" onClick={() => setReps(() => [])}>
-              Verwerfen
+          <>
+            <ol>
+              {reps.map((r, i) => (
+                <li key={i}>
+                  {formatDeg(r.inwardDeg)} nach innen
+                  {r.offsetDeviationDeg !== null && Math.abs(r.offsetDeviationDeg) > DEFAULT_MAX_OFFSET_DEVIATION_DEG && (
+                    <span className="error"> – Anlage prüfen (Versatz {formatDeg(r.offsetDeviationDeg)})</span>
+                  )}
+                </li>
+              ))}
+            </ol>
+            <button type="button" className="link-button" onClick={() => setReps(() => [])}>
+              Wiederholungen verwerfen
             </button>
-          )}
-        </div>
+          </>
+        )}
       </div>
     </section>
   );
@@ -244,8 +258,9 @@ function ResultStep({
   reps: Repetition[];
   onBack: () => void;
 }) {
-  const { environment, addRecord } = useAppState();
-  const [saved, setSaved] = useState(false);
+  const { environment, records, addRecord } = useAppState();
+  const [savedEnvironmentId, setSavedEnvironmentId] = useState<string | null | undefined>(undefined);
+  const saved = savedEnvironmentId !== undefined;
   const ground = environment?.groundRiseTowardVehicleDeg[position] ?? null;
   const measurement = camberFromInclinometer({
     wheelTopInwardDeg: reps.map((r) => r.inwardDeg),
@@ -254,23 +269,26 @@ function ResultStep({
   });
 
   const save = () => {
+    const environmentId = ground === null ? null : (environment?.id ?? null);
     addRecord({
       schemaVersion: 1,
       id: newId(),
       createdAt: new Date().toISOString(),
       wheelPosition: position,
-      environmentId: ground === null ? null : (environment?.id ?? null),
+      environmentId,
       environmentLabel: ground === null ? null : (environment?.label ?? null),
       calibrationId: calibration.id,
       repetitionsDeg: reps.map((r) => r.inwardDeg),
       offsetDeviationsDeg: reps.map((r) => r.offsetDeviationDeg),
       measurement,
     });
-    setSaved(true);
+    setSavedEnvironmentId(environmentId);
   };
 
+  const next = saved ? nextUnmeasured(records, position, savedEnvironmentId ?? null) : null;
+
   return (
-    <section className="card">
+    <section className="flow-section">
       <h2>Ergebnis</h2>
       <p className="result-value">{formatDeg(measurement.value)}</p>
       <p className="result-caption">Sturz · negativ = Radoberseite nach innen</p>
@@ -299,34 +317,44 @@ function ResultStep({
       <p className="hint">{measurement.notes}</p>
 
       {saved ? (
-        <div className="saved">
+        <>
           <p className="saved-note">
             <CheckIcon /> Gespeichert
           </p>
-          <div className="button-stack">
-            <a href={routeHref({ name: 'measure' })} className="button primary-action">
-              Nächstes Rad
-            </a>
-            <a href={routeHref({ name: 'history' })} className="button secondary">
-              Zum Verlauf
-            </a>
-          </div>
-        </div>
+          <ActionDock>
+            <div className="action-dock-extra">
+              <a href={routeHref({ name: 'measure' })} className="dock-secondary">
+                Zur Radauswahl
+              </a>
+            </div>
+            {next ? (
+              <a href={routeHref({ name: 'wheel', position: next })} className="button primary-action">
+                Weiter: {wheelName(next)}
+              </a>
+            ) : (
+              <a href={routeHref({ name: 'summary' })} className="button primary-action">
+                Zusammenfassung
+              </a>
+            )}
+          </ActionDock>
+        </>
       ) : (
-        <div className="button-stack">
-          <button type="button" className="primary-action" onClick={save}>
-            Ergebnis speichern
-          </button>
-          <button type="button" className="secondary" onClick={onBack}>
+        <>
+          <button type="button" className="link-button" onClick={onBack}>
             Zurück zur Messung
           </button>
-        </div>
+          <ActionDock>
+            <button type="button" className="primary-action" onClick={save}>
+              Ergebnis speichern
+            </button>
+          </ActionDock>
+        </>
       )}
     </section>
   );
 }
 
-/** Geführte Messung für ein Rad: Boden → Sturz → Ergebnis. */
+/** Geführte Messung für ein Rad (Fokusmodus): Boden → Sturz → Ergebnis. */
 export function WheelScreen({ position }: { position: WheelPosition }) {
   const { calibration } = useAppState();
   const [step, setStep] = useState<Step>('ground');
@@ -341,16 +369,18 @@ export function WheelScreen({ position }: { position: WheelPosition }) {
   return (
     <>
       <BackLink href={routeHref({ name: 'measure' })} label="Radauswahl" />
-      <h1 className="page-title">{capitalize(WHEEL_POSITION_LABELS[position])}</h1>
+      <h1 className="page-title">{wheelName(position)}</h1>
 
       {calibration === null ? (
-        <div className="card callout">
+        <section className="flow-section">
           <h2>Zuerst kalibrieren</h2>
           <p>Ohne Gerätekalibrierung ist keine Messung möglich.</p>
-          <a href={routeHref({ name: 'calibration' })} className="button primary-action">
-            Zur Kalibrierung
-          </a>
-        </div>
+          <ActionDock>
+            <a href={routeHref({ name: 'calibration' })} className="button primary-action">
+              Zur Kalibrierung
+            </a>
+          </ActionDock>
+        </section>
       ) : (
         <>
           <Stepper current={step} />
@@ -369,12 +399,6 @@ export function WheelScreen({ position }: { position: WheelPosition }) {
           )}
           {step === 'result' && (
             <ResultStep position={position} calibration={calibration} reps={reps} onBack={() => setStep('camber')} />
-          )}
-          {step !== 'result' && (
-            <details className="help">
-              <summary>Signale bei Stummschaltung</summary>
-              <TorchToggle />
-            </details>
           )}
         </>
       )}
