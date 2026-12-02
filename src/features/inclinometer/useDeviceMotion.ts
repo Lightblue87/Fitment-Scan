@@ -57,36 +57,77 @@ export function useDeviceMotion() {
     return () => window.clearInterval(timer);
   }, [state]);
 
+  const stateRef = useRef(state);
+  stateRef.current = state;
+
+  const listen = useCallback(() => {
+    if (listening.current) return;
+    window.addEventListener('devicemotion', onMotion);
+    listening.current = true;
+  }, [onMotion]);
+
   useEffect(
     () => () => {
       window.removeEventListener('devicemotion', onMotion);
+      listening.current = false;
     },
     [onMotion],
   );
 
-  const start = useCallback(async () => {
-    if (state === 'unsupported') return;
+  /** Wartet bis zu `timeoutMs` auf das erste Datenpaket. */
+  const waitForData = useCallback(async (timeoutMs: number) => {
+    const started = performance.now();
+    while (!latest.current && performance.now() - started < timeoutMs) {
+      await new Promise((resolve) => window.setTimeout(resolve, 50));
+    }
+    return latest.current !== null;
+  }, []);
+
+  /**
+   * Stille Prüfung beim Start: Liefert der Sensor schon Daten (Android, oder iOS hat die Freigabe
+   * dieser Seite noch gespeichert), ist er ohne Nachfrage aktiv. Sonst bleibt er „idle“, und die
+   * Freigabe wird beim ersten Tipp auf eine Messung angefragt.
+   */
+  useEffect(() => {
+    if (stateRef.current !== 'idle') return;
+    listen();
+    let cancelled = false;
+    void waitForData(1000).then((hasData) => {
+      if (!cancelled && hasData && stateRef.current === 'idle') setState('active');
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [listen, waitForData]);
+
+  /**
+   * Sensor aktivieren; muss aus einer Nutzeraktion heraus aufgerufen werden (iOS-Freigabe).
+   * Liefert true, sobald Daten fließen. Ist der Sensor schon aktiv, passiert nichts.
+   */
+  const start = useCallback(async (): Promise<boolean> => {
+    const current = stateRef.current;
+    if (current === 'active') return true;
+    if (current === 'unsupported' || current === 'requesting') return false;
     setState('requesting');
     const ctor = window.DeviceMotionEvent as unknown as DeviceMotionEventWithPermission;
     if (typeof ctor.requestPermission === 'function') {
       try {
+        // Erster await in der Nutzeraktion: Safari zeigt den Dialog nur dann
         const answer = await ctor.requestPermission();
         if (answer !== 'granted') {
           setState('denied');
-          return;
+          return false;
         }
       } catch {
         setState('denied');
-        return;
+        return false;
       }
     }
-    if (!listening.current) {
-      window.addEventListener('devicemotion', onMotion);
-      listening.current = true;
-    }
-    await new Promise((resolve) => window.setTimeout(resolve, 1000));
-    setState(latest.current ? 'active' : 'no_data');
-  }, [onMotion, state]);
+    listen();
+    const hasData = await waitForData(1500);
+    setState(hasData ? 'active' : 'no_data');
+    return hasData;
+  }, [listen, waitForData]);
 
   const capture = useCallback(
     async (posture: Posture, options: CaptureOptions = {}): Promise<CaptureResult> => {

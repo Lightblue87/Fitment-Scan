@@ -10,6 +10,7 @@ import {
 } from './illustrations';
 import { ArrowLeftIcon, CloseIcon } from '../../components/Icons';
 import { TorchToggle } from './TorchToggle';
+import { feedback } from './feedback';
 import type { DeviceMotion } from './useDeviceMotion';
 import { DIRECTION_THRESHOLD_DEG, useDirectionTest } from './useDirectionTest';
 import { describeGuidedFailure, useGuidedCapture, type GuidedStep } from './useGuidedCapture';
@@ -114,6 +115,16 @@ export function CalibrationWizard({ motion, onSave, onClose }: Props) {
     return () => window.removeEventListener('keydown', onKey);
   }, [onClose]);
 
+  /** Freigabe (falls nötig) und Messung in einem Tipp */
+  const startStep = async () => {
+    feedback.unlock();
+    if (motion.state !== 'active' && !(await motion.start())) {
+      setMessage('Der Bewegungssensor ist nicht freigegeben oder liefert keine Daten.');
+      return;
+    }
+    await measure();
+  };
+
   const testDirection = async () => {
     setMessage('');
     const result = await direction.run();
@@ -188,9 +199,12 @@ export function CalibrationWizard({ motion, onSave, onClose }: Props) {
 
   let buttonLabel: string;
   let onButton: (() => void) | null;
-  if (motion.state !== 'active') {
-    buttonLabel = motion.state === 'requesting' ? 'Warte auf Freigabe …' : 'Sensor aktivieren';
-    onButton = motion.state === 'requesting' ? null : () => void motion.start();
+  if (motion.state === 'requesting') {
+    buttonLabel = 'Warte auf Freigabe …';
+    onButton = null;
+  } else if (motion.state === 'unsupported' || motion.state === 'denied') {
+    buttonLabel = 'Sensor nicht verfügbar';
+    onButton = null;
   } else if (done) {
     buttonLabel = 'Kalibrierung speichern';
     onButton = save;
@@ -205,7 +219,7 @@ export function CalibrationWizard({ motion, onSave, onClose }: Props) {
     onButton = null;
   } else {
     buttonLabel = message ? 'Erneut kalibrieren' : 'Kalibrieren';
-    onButton = () => void measure();
+    onButton = () => void startStep();
   }
 
   const status = direction.watching

@@ -6,6 +6,7 @@ import {
   type ReversalResult,
   type SampleSummary,
 } from '../../domain/inclinometer/inclinometer';
+import { feedback } from './feedback';
 import type { DeviceMotion } from './useDeviceMotion';
 import { describeGuidedFailure, useGuidedCapture } from './useGuidedCapture';
 
@@ -60,6 +61,12 @@ export function ReversalStep({
 
   const run = async () => {
     setMessage('');
+    // Freigabe und Messung in einem Tipp: Töne und Sensor müssen in der Nutzeraktion starten
+    feedback.unlock();
+    if (motion.state !== 'active' && !(await motion.start())) {
+      setMessage('Der Bewegungssensor ist nicht freigegeben oder liefert keine Daten.');
+      return;
+    }
     const result = await guided.run({ posture, requireMovement: !isFirst, expectedMainSign });
     if (!result.ok) {
       if (result.reason !== 'cancelled') setMessage(describeGuidedFailure(result));
@@ -132,7 +139,13 @@ export function ReversalStep({
           type="button"
           className="primary-action"
           onClick={busy ? (guided.phase === 'measuring' ? undefined : guided.cancel) : () => void run()}
-          disabled={disabled || motion.state !== 'active' || guided.phase === 'measuring'}
+          disabled={
+            disabled ||
+            motion.state === 'unsupported' ||
+            motion.state === 'denied' ||
+            motion.state === 'requesting' ||
+            guided.phase === 'measuring'
+          }
         >
           {label}
         </button>

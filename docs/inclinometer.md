@@ -29,6 +29,19 @@ Code: `src/domain/inclinometer/` (Rechnung, getestet), `src/features/inclinomete
   des Zustands). Nur ein erfolgreicher Schaltversuch zählt; sonst meldet die App „nicht unterstützt“.
   Die Kamera wird beim Verlassen der Seite bzw. des Bereichs gestoppt.
 
+## Sensor-Freigabe (iOS)
+
+Die Freigabe für „Bewegung & Ausrichtung“ verwaltet iOS, nicht die App; sie lässt sich von der App nicht
+dauerhaft speichern. Ob und wie lange Safari bzw. eine Home-Bildschirm-App sie behält, ist nicht verbindlich
+dokumentiert (WebKit 2019: nur für die Lebensdauer der Seite; spätere Entwicklerberichte nennen Zwischenspeicherung).
+Die App minimiert den Aufwand:
+
+- Beim Öffnen lauscht sie still auf Sensordaten. Kommen welche (Android, oder iOS hat die Freigabe noch),
+  ist der Sensor ohne Nachfrage aktiv.
+- Sonst wird die Freigabe beim ersten Tipp auf „Kalibrieren“ bzw. „Lage A messen“ angefragt, und die Messung
+  startet im selben Tipp. Es gibt keinen eigenen Schritt „Sensor aktivieren“ mehr.
+- Innerhalb einer geöffneten App bleibt der Sensor aktiv (Seitenwechsel per Hash-Routing, kein Neuladen).
+
 ## 1. Gerätekalibrierung (einmal pro Gerät)
 
 Geführter Dialog mit Grafiken, fünf Schritte, Knopf „Kalibrieren“ immer an derselben Stelle.
